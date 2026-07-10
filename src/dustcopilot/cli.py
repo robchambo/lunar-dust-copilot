@@ -20,11 +20,20 @@ from rich.console import Console
 from rich.table import Table
 
 from . import config
+from .extract import extractor, verifier
 from .ingest import extract_text, ntrs
+from .llm import BudgetExceeded, CostTracker
 from .runstate import RunState
 from .seeds import SEED_DOCS
 
 console = Console()
+
+
+def _title_for(doc_id: str) -> str:
+    for e in ntrs.load_manifest():
+        if e["doc_id"] == doc_id:
+            return e.get("title", doc_id)
+    return doc_id
 
 
 def cmd_ingest(args: argparse.Namespace) -> int:
@@ -106,6 +115,86 @@ def cmd_ingest(args: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+def _auth_note() -> None:
+    if not config.ANTHROPIC_API_KEY:
+        console.print(
+            "[dim]No ANTHROPIC_API_KEY set — trying an `ant auth login` profile. "
+            "If this errors, export your key first.[/dim]"
+        )
+
+
+def cmd_extract(args: argparse.Namespace) -> int:
+    config.ensure_dirs()
+    _auth_note()
+    tracker = CostTracker(config.MAX_RUN_USD)
+    doc_ids = extractor.text_doc_ids()
+    if not doc_ids:
+        console.print("[red]No ingested documents. Run `dustcopilot ingest --seed` first.[/red]")
+        return 1
+
+    table = Table(title="Extraction (E1 · Haiku)")
+    table.add_column("doc_id", style="cyan")
+    table.add_column("claims", justify="right")
+    table.add_column("status")
+    total = 0
+    for doc_id in doc_ids:
+        try:
+            claims = extractor.extract_doc(doc_id, _title_for(doc_id), tracker, force=args.force)
+            total += len(claims)
+            table.add_row(doc_id, str(len(claims)), "[green]ok[/green]")
+        except BudgetExceeded as exc:
+            table.add_row(doc_id, "", f"[red]stopped[/red] {exc}")
+            console.print(table)
+            return 1
+        except Exception as exc:  # noqa: BLE001 — isolate per-doc failure
+            table.add_row(doc_id, "", f"[red]FAIL[/red] {type(exc).__name__}: {exc}")
+    console.print(table)
+    console.print(f"\n[bold]{total}[/bold] claims extracted · spend ${tracker.spent:.2f}")
+    console.print("[dim]Next: spot-check ~10 claims in data/claims/ against the PDFs, then `dustcopilot verify`.[/dim]")
+    return 0
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    config.ensure_dirs()
+    _auth_note()
+    tracker = CostTracker(config.MAX_RUN_USD)
+    doc_ids = verifier.claim_doc_ids()
+    if not doc_ids:
+        console.print("[red]No claims. Run `dustcopilot extract` first.[/red]")
+        return 1
+
+    for doc_id in doc_ids:
+        try:
+            verifier.verify_doc(doc_id, tracker, force=args.force)
+            console.print(f"[green]verified[/green] {doc_id}")
+        except BudgetExceeded as exc:
+            console.print(f"[red]stopped — {exc}[/red]")
+            return 1
+        except Exception as exc:  # noqa: BLE001
+            console.print(f"[red]FAIL[/red] {doc_id}: {type(exc).__name__}: {exc}")
+
+    stats = verifier.build_kb()
+    table = Table(title="Verification (V1 · Sonnet) — knowledge base")
+    table.add_column("metric")
+    table.add_column("value", justify="right")
+    table.add_row("total claims", str(stats["total_claims"]))
+    table.add_row("[green]confirmed[/green]", str(stats["confirmed"]))
+    table.add_row("[yellow]refuted[/yellow]", str(stats["refuted"]))
+    table.add_row("[yellow]unsupported[/yellow]", str(stats["unsupported"]))
+    table.add_row("[bold]reject rate[/bold]", f"{stats['reject_rate']:.0%}")
+    console.print(table)
+    console.print(f"[dim]knowledge base → {config.KB_PATH.relative_to(config.ROOT)} · spend ${tracker.spent:.2f}[/dim]")
+
+    rr = stats["reject_rate"]
+    if stats["total_claims"] and (rr == 0.0 or rr > 0.6):
+        console.print(
+            f"[yellow]⚠ reject rate {rr:.0%} is outside the healthy band — "
+            "0% suggests the verifier is rubber-stamping, >60% suggests the extractor "
+            "is over-producing. Inspect before trusting the numbers.[/yellow]"
+        )
+    return 0
+
+
 def _not_yet(step: str):
     def _fn(_args: argparse.Namespace) -> int:
         console.print(f"[yellow]Not implemented yet — {step}.[/yellow]")
@@ -123,9 +212,15 @@ def build_parser() -> argparse.ArgumentParser:
                           help="ingest the pinned seed corpus")
     p_ingest.set_defaults(func=cmd_ingest)
 
+    p_extract = sub.add_parser("extract", help="extract structured claims (E1 · Haiku)")
+    p_extract.add_argument("--force", action="store_true", help="re-extract docs already done")
+    p_extract.set_defaults(func=cmd_extract)
+
+    p_verify = sub.add_parser("verify", help="adversarially verify claims + build KB (V1 · Sonnet)")
+    p_verify.add_argument("--force", action="store_true", help="re-verify docs already done")
+    p_verify.set_defaults(func=cmd_verify)
+
     for name, step in (
-        ("extract", "step 4 (per-document claim extraction)"),
-        ("verify", "step 5 (adversarial verification)"),
         ("report", "step 6 (matrix + gap-map report)"),
         ("ask", "step 6 (grounded query)"),
     ):

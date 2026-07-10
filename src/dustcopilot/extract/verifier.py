@@ -1,0 +1,191 @@
+"""V1 — adversarial claim verification (Sonnet) + knowledge-base assembly.
+
+Each extracted claim is re-checked against ONLY the source passage around its
+source_location by a skeptical reviewer. A claim enters the knowledge base with
+its verdict attached; the confirm / refute / unsupported split is the headline
+honesty metric — it proves the verification layer discriminates rather than
+rubber-stamps.
+
+Verdicts are written per-document (data/verdicts/{doc_id}.json) so the pass is
+resumable; the final knowledge base is data/kb.json.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Dict, List, Tuple
+
+from pydantic import ValidationError
+
+from .. import config
+from ..ingest import extract_text
+from ..llm import CostTracker, structured_call
+from ..models import Claim, KBEntry, Verdict
+
+VERIFY_MAX_TOKENS = 1024
+CONTEXT_PAGES = 2          # ± this many pages around the cited page
+MAX_CONTEXT_CHARS = 12_000  # bound cost on huge pages
+
+VERDICT_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "verdict": {"enum": ["CONFIRMED", "REFUTED", "UNSUPPORTED"]},
+        "reason": {"type": "string"},
+    },
+    "required": ["verdict", "reason"],
+}
+
+V1_SYSTEM = (
+    "You are an adversarial technical reviewer. You are given one extracted "
+    "claim and the source passage around its cited location. Try to REFUTE it. "
+    "If the evidence_quote is missing from the passage or altered, return "
+    "UNSUPPORTED. If the quote is present but the claim misstates it (wrong "
+    "target system, overstated maturity, wrong number, unsupported "
+    "generalisation), return REFUTED with the reason. Only if the claim is "
+    "accurate and in context, return CONFIRMED. Default skeptical: if you are "
+    "uncertain, do not confirm."
+)
+
+
+def _page_number(source_location: str) -> int | None:
+    m = re.search(r"\d+", source_location or "")
+    return int(m.group()) if m else None
+
+
+def select_context(pages: List[dict], claim: Claim) -> str:
+    """Return the ±CONTEXT_PAGES window around the claim's cited page.
+
+    Falls back to the page containing the evidence quote, then to the opening
+    pages, so the verifier always receives something to check against.
+    """
+    by_num = {p["page"]: p for p in pages}
+    center = _page_number(claim.source_location)
+
+    if center is None:
+        needle = (claim.evidence_quote or "")[:40].strip().lower()
+        if needle:
+            for p in pages:
+                if needle in p["text"].lower():
+                    center = p["page"]
+                    break
+    if center is None:
+        center = pages[0]["page"] if pages else 1
+
+    lo, hi = center - CONTEXT_PAGES, center + CONTEXT_PAGES
+    window = [by_num[n] for n in range(lo, hi + 1) if n in by_num]
+    if not window:
+        window = pages[:3]
+    text = "\n".join(f"[page {p['page']}]\n{p['text']}" for p in window)
+    return text[:MAX_CONTEXT_CHARS]
+
+
+def verify_claim(claim: Claim, pages: List[dict], tracker: CostTracker) -> Verdict:
+    """Verify one claim; any failure degrades to UNSUPPORTED rather than crashing."""
+    context = select_context(pages, claim)
+    payload = {
+        "technique": claim.technique,
+        "target_system": claim.target_system,
+        "maturity": claim.maturity,
+        "quantitative_result": claim.quantitative_result,
+        "evidence_quote": claim.evidence_quote,
+        "source_location": claim.source_location,
+    }
+    user = (
+        f"CLAIM:\n{json.dumps(payload, indent=2)}\n\n"
+        f"SOURCE PASSAGE:\n{context}\n\n"
+        "Rule the claim CONFIRMED, REFUTED, or UNSUPPORTED with a reason."
+    )
+    try:
+        parsed = structured_call(
+            model=config.VERIFY_MODEL,
+            system=V1_SYSTEM,
+            user=user,
+            schema=VERDICT_SCHEMA,
+            max_tokens=VERIFY_MAX_TOKENS,
+            tracker=tracker,
+            label=f"verify:{claim.claim_id}",
+            thinking={"type": "disabled"},  # keep the pass cheap; prompt carries the rigor
+        )
+    except ValueError:
+        parsed = None
+    if not parsed:
+        return Verdict(claim_id=claim.claim_id, verdict="UNSUPPORTED",
+                       reason="verifier returned no parseable verdict")
+    try:
+        return Verdict(claim_id=claim.claim_id, **parsed)
+    except (ValidationError, TypeError):
+        return Verdict(claim_id=claim.claim_id, verdict="UNSUPPORTED",
+                       reason="verdict failed schema validation")
+
+
+def verify_doc(doc_id: str, tracker: CostTracker, force: bool = False) -> List[Verdict]:
+    """Verify every claim in one document, writing data/verdicts/{doc_id}.json."""
+    out_path = config.DATA_DIR / "verdicts" / f"{doc_id}.json"
+    if out_path.exists() and not force:
+        return [Verdict(**v) for v in json.loads(out_path.read_text())]
+
+    claims_path = config.CLAIMS_DIR / f"{doc_id}.json"
+    if not claims_path.exists():
+        return []
+    claims = [Claim(**c) for c in json.loads(claims_path.read_text())]
+    text = extract_text.load_text(doc_id)
+    pages = text["pages"] if text else []
+
+    verdicts = [verify_claim(c, pages, tracker) for c in claims]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps([v.model_dump() for v in verdicts], indent=2))
+    return verdicts
+
+
+def join_kb(
+    claims: List[Claim], verdicts: List[Verdict]
+) -> Tuple[List[KBEntry], Dict[str, object]]:
+    """Pure join of claims + verdicts → KB entries and summary stats.
+
+    Only CONFIRMED claims are considered part of the usable knowledge base; the
+    full entry set (with verdicts) is returned so the report can show what was
+    rejected and why.
+    """
+    vmap = {v.claim_id: v for v in verdicts}
+    entries: List[KBEntry] = []
+    counts = {"CONFIRMED": 0, "REFUTED": 0, "UNSUPPORTED": 0}
+    for c in claims:
+        v = vmap.get(c.claim_id) or Verdict(
+            claim_id=c.claim_id, verdict="UNSUPPORTED", reason="no verdict recorded"
+        )
+        counts[v.verdict] += 1
+        entries.append(KBEntry(**c.model_dump(), verdict=v))
+
+    total = len(entries)
+    rejected = counts["REFUTED"] + counts["UNSUPPORTED"]
+    stats = {
+        "total_claims": total,
+        "confirmed": counts["CONFIRMED"],
+        "refuted": counts["REFUTED"],
+        "unsupported": counts["UNSUPPORTED"],
+        "reject_rate": round(rejected / total, 3) if total else 0.0,
+    }
+    return entries, stats
+
+
+def build_kb() -> Dict[str, object]:
+    """Assemble data/kb.json from all per-doc claims + verdicts. Returns stats."""
+    all_claims: List[Claim] = []
+    all_verdicts: List[Verdict] = []
+    for cp in sorted(config.CLAIMS_DIR.glob("*.json")):
+        all_claims.extend(Claim(**c) for c in json.loads(cp.read_text()))
+    vdir = config.DATA_DIR / "verdicts"
+    for vp in sorted(vdir.glob("*.json")) if vdir.exists() else []:
+        all_verdicts.extend(Verdict(**v) for v in json.loads(vp.read_text()))
+
+    entries, stats = join_kb(all_claims, all_verdicts)
+    config.KB_PATH.write_text(
+        json.dumps([e.model_dump() for e in entries], indent=2)
+    )
+    return stats
+
+
+def claim_doc_ids() -> List[str]:
+    return sorted(p.stem for p in config.CLAIMS_DIR.glob("*.json"))
