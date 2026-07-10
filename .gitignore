@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Pipeline working data — everything under data/ is regenerable.
+# The corpus manifest lives at the repo root (corpus.json) and IS tracked.
+data/
