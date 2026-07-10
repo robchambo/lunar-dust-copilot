@@ -1,14 +1,11 @@
 """`dustcopilot` command-line entry point.
 
 Subcommands mirror the pipeline stages:
-    ingest   download + text-extract the corpus       (implemented — step 2)
-    extract  per-document claim extraction (E1)        (step 4)
-    verify   adversarial claim verification (V1)        (step 5)
-    report   build the matrix + gap-map report         (step 6)
-    ask      grounded query over the knowledge base    (step 6)
-
-Only `ingest` is wired up so far; the rest print a clear "not yet" message so
-the surface is discoverable without pretending to do work it can't.
+    ingest   download + text-extract the corpus       (no API)
+    extract  per-document claim extraction (E1)        (Haiku)
+    verify   adversarial claim verification (V1)        (Sonnet) → knowledge base
+    report   build the matrix + gap-map report         (no API) → examples/
+    ask      grounded query over the knowledge base    (Sonnet)
 """
 
 from __future__ import annotations
