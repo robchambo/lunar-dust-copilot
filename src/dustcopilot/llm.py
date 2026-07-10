@@ -143,3 +143,27 @@ def structured_call(
         raise ValueError(
             f"unparseable model JSON (stop_reason={resp.stop_reason}): {exc}"
         ) from exc
+
+
+def text_call(
+    model: str,
+    system: str,
+    user: str,
+    max_tokens: int,
+    tracker: CostTracker,
+    label: str = "",
+    thinking: Optional[dict] = None,
+) -> str:
+    """One plain-text call (used by the grounded query stage). Returns the text."""
+    tracker.guard()
+    kwargs: dict = dict(
+        model=model,
+        max_tokens=max_tokens,
+        system=system,
+        messages=[{"role": "user", "content": user}],
+    )
+    if thinking is not None:
+        kwargs["thinking"] = thinking
+    resp = get_client().messages.create(**kwargs)
+    tracker.record(model, resp.usage, label=label)
+    return next((b.text for b in resp.content if b.type == "text"), "")

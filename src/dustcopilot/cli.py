@@ -23,8 +23,10 @@ from . import config
 from .extract import extractor, verifier
 from .ingest import extract_text, ntrs
 from .llm import BudgetExceeded, CostTracker
+from .query import engine as query_engine
 from .runstate import RunState
 from .seeds import SEED_DOCS
+from .synthesize import report as report_mod
 
 console = Console()
 
@@ -195,6 +197,40 @@ def cmd_verify(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_report(_args: argparse.Namespace) -> int:
+    if not config.KB_PATH.exists():
+        console.print("[red]No knowledge base. Run `dustcopilot verify` first.[/red]")
+        return 1
+    result = report_mod.build_report()
+    s = result["stats"]
+    console.print(
+        f"[green]Report written[/green] → "
+        f"[cyan]{(config.EXAMPLES_DIR / 'report.html').relative_to(config.ROOT)}[/cyan]"
+    )
+    console.print(
+        f"  {s['confirmed']} confirmed · {result['n_techniques']} techniques · "
+        f"{result['n_gaps']} roadmap gaps mapped · reject rate {s['reject_rate']:.0%}"
+    )
+    console.print("[dim]Commit examples/ so a reviewer sees results without running anything.[/dim]")
+    return 0
+
+
+def cmd_ask(args: argparse.Namespace) -> int:
+    if not config.KB_PATH.exists():
+        console.print("[red]No knowledge base. Run `dustcopilot verify` first.[/red]")
+        return 1
+    _auth_note()
+    tracker = CostTracker(config.MAX_RUN_USD)
+    try:
+        ans = query_engine.answer(args.question, tracker)
+    except BudgetExceeded as exc:
+        console.print(f"[red]stopped — {exc}[/red]")
+        return 1
+    console.print(ans)
+    console.print(f"\n[dim]— grounded in the confirmed KB · spend ${tracker.spent:.4f}[/dim]")
+    return 0
+
+
 def _not_yet(step: str):
     def _fn(_args: argparse.Namespace) -> int:
         console.print(f"[yellow]Not implemented yet — {step}.[/yellow]")
@@ -220,12 +256,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify.add_argument("--force", action="store_true", help="re-verify docs already done")
     p_verify.set_defaults(func=cmd_verify)
 
-    for name, step in (
-        ("report", "step 6 (matrix + gap-map report)"),
-        ("ask", "step 6 (grounded query)"),
-    ):
-        sp = sub.add_parser(name, help=step)
-        sp.set_defaults(func=_not_yet(step))
+    p_report = sub.add_parser("report", help="build the matrix + gap-map report (no API cost)")
+    p_report.set_defaults(func=cmd_report)
+
+    p_ask = sub.add_parser("ask", help="grounded question over the confirmed KB")
+    p_ask.add_argument("question", help="natural-language question")
+    p_ask.set_defaults(func=cmd_ask)
 
     return p
 

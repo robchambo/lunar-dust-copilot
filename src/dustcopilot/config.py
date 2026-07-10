@@ -21,9 +21,13 @@ TEXT_DIR = DATA_DIR / "text"        # extracted per-page text, {doc_id}.json
 CLAIMS_DIR = DATA_DIR / "claims"    # extractor output, {doc_id}.json (step 4)
 
 CORPUS_PATH = ROOT / "corpus.json"  # tracked manifest of every source document
+ROADMAP_GAPS_PATH = ROOT / "roadmap_gaps.json"  # tracked, hand-transcribed from the roadmap PDF
 KB_PATH = DATA_DIR / "kb.json"      # verified knowledge base (step 5)
 STATE_PATH = DATA_DIR / "state.json"    # per-doc pipeline checkpoints
 COSTS_PATH = DATA_DIR / "costs.jsonl"   # per-call token/cost log
+
+# Tracked evidence artifacts a reviewer can read without running the pipeline.
+EXAMPLES_DIR = ROOT / "examples"
 
 # ---------------------------------------------------------------------------
 # Model policy (see build spec). Cheap models run the pipeline itself; the

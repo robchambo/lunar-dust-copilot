@@ -17,10 +17,8 @@ results. Public sources only; nothing proprietary.
 
 ## Status
 
-Under construction, by design step. **Implemented:** corpus ingestion (download +
-per-page text extraction) and the pinned data models, with a green test suite.
-**Next:** claim extraction (E1), adversarial verification (V1), synthesis + report,
-and the grounded query CLI.
+Full pipeline implemented — ingest → extract → verify → synthesise → query — with a
+green test suite (pure logic; the LLM stages are exercised on your own credentials).
 
 ## Quickstart
 
@@ -28,7 +26,13 @@ and the grounded query CLI.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest                       # pure-logic tests (no network / no API key needed)
-dustcopilot ingest --seed    # downloads the pinned seed corpus into data/
+
+dustcopilot ingest --seed    # download + text-extract the pinned corpus (no API)
+export ANTHROPIC_API_KEY=sk-ant-...
+dustcopilot extract          # E1 (Haiku): structured claims  — seed corpus ≈ pennies
+dustcopilot verify           # V1 (Sonnet): adversarial check + build the knowledge base
+dustcopilot report           # matrix + gap map → examples/report.html   (no API cost)
+dustcopilot ask "how is dust removed from optics?"   # grounded answer over confirmed claims
 ```
 
 `ingest --seed` fetches the hand-verified anchor documents (NASA Dust Mitigation
@@ -37,9 +41,18 @@ thermal-impacts paper, and an open regolith-properties database), extracts their
 text page-by-page, and writes a provenance manifest to `corpus.json`. Paywalled
 review papers are recorded for provenance but never scraped.
 
-Later stages (`extract`, `verify`, `report`, `ask`) require an
-`ANTHROPIC_API_KEY` and run cheap models (Haiku for extraction, Sonnet for
-verification/query) under a `$15` per-run cost cap.
+The LLM stages (`extract`, `verify`, `ask`) authenticate with **your own**
+credentials — an `ANTHROPIC_API_KEY`, or an `ant auth login` profile — and run
+cheap models (Haiku for extraction, Sonnet for verification/query) under a `$15`
+per-run cost cap that survives resumes. No key is ever committed.
+
+### Evidence you can read without running anything
+
+`dustcopilot report` writes a self-contained, citation-linked `examples/report.html`
+(plus `report.md` and a `knowledge-base.json` snapshot). Those committed artifacts
+show the results — the verified matrix, the roadmap gap map, and the headline
+reject rate — so a reader never has to run the pipeline. `roadmap_gaps.json` is
+hand-transcribed from the roadmap PDF (STMD shortfalls + priorities, with page refs).
 
 ## Design notes
 

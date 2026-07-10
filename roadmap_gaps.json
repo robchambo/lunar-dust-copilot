@@ -1,0 +1,118 @@
+{
+  "source": "NASA Dust Mitigation Technology Roadmap, LSIC Fall 2024 (NTRS 20240013978)",
+  "note": "Hand-transcribed from the roadmap PDF. STMD Shortfalls (p.5) are the formal capability gaps; priorities (p.3) and key observations (p.4) are the roadmap's own stated needs. target_systems map each gap onto the pipeline's target_system vocabulary so corpus coverage can be diffed against it.",
+  "gaps": [
+    {
+      "id": "SF-1561",
+      "area": "Advanced modeling & test capabilities to characterize dust effects on hardware",
+      "category": "characterization",
+      "target_systems": ["general", "radiators_thermal", "optics_sensors"],
+      "source": "STMD Shortfall 1561 — Measurement, Modeling & Testing",
+      "page": 5
+    },
+    {
+      "id": "SF-844",
+      "area": "Passive dust mitigation technologies for diverse applications",
+      "category": "passive",
+      "target_systems": ["general", "EVA_suits", "optics_sensors", "solar_arrays", "radiators_thermal"],
+      "source": "STMD Shortfall 844 — Passive Dust Mitigation (incl. filtration & monitoring)",
+      "page": 5
+    },
+    {
+      "id": "SF-1047",
+      "area": "Active dust mitigation technologies for diverse applications",
+      "category": "active",
+      "target_systems": ["general", "EVA_suits", "optics_sensors", "solar_arrays"],
+      "source": "STMD Shortfall 1047 — Active Dust Mitigation",
+      "page": 5
+    },
+    {
+      "id": "SF-1552",
+      "area": "Dust-tolerant extreme-environment avionics and components",
+      "category": "operational",
+      "target_systems": ["mechanisms", "seals"],
+      "source": "STMD Shortfall 1552 — Dust Tolerant Components",
+      "page": 5
+    },
+    {
+      "id": "SF-1390",
+      "area": "Power and data transfer in dusty environments (connectors, umbilicals)",
+      "category": "operational",
+      "target_systems": ["mechanisms", "seals"],
+      "source": "STMD Shortfall 1390 — Dust Tolerant Components",
+      "page": 5
+    },
+    {
+      "id": "PRI-1",
+      "area": "Acquire actual lunar-surface dust measurements (lander, mobility, EVA) to anchor ground-test data",
+      "category": "characterization",
+      "target_systems": ["general", "landing_plume", "EVA_suits"],
+      "source": "Roadmap Priority — Dust measurement",
+      "page": 3
+    },
+    {
+      "id": "PRI-2",
+      "area": "Standard methodology and compatibility guidelines for validating dust-resistant coatings",
+      "category": "passive",
+      "target_systems": ["general", "radiators_thermal", "optics_sensors"],
+      "source": "Roadmap Priority — Coating validation",
+      "page": 3
+    },
+    {
+      "id": "PRI-3",
+      "area": "Filter, monitor, and remove dust inside pressurized volumes",
+      "category": "active",
+      "target_systems": ["habitat_airlock", "health_human"],
+      "source": "Roadmap Priority — Pressurized-volume dust control",
+      "page": 3
+    },
+    {
+      "id": "PRI-4",
+      "area": "Dust monitoring for crew exposure tracking and health standards",
+      "category": "characterization",
+      "target_systems": ["health_human", "habitat_airlock"],
+      "source": "Roadmap Priority — Dust monitoring",
+      "page": 3
+    },
+    {
+      "id": "PRI-5",
+      "area": "Low-integration-complexity active methods to remove dust from surfaces",
+      "category": "active",
+      "target_systems": ["EVA_suits", "optics_sensors", "solar_arrays", "general"],
+      "source": "Roadmap Priority — Low-complexity active removal",
+      "page": 3
+    },
+    {
+      "id": "PRI-6",
+      "area": "Approach and guidelines for testing dust-tolerant components",
+      "category": "operational",
+      "target_systems": ["mechanisms", "seals"],
+      "source": "Roadmap Priority — Dust-tolerant component test guidelines",
+      "page": 3
+    },
+    {
+      "id": "OBS-EDS",
+      "area": "Active solutions beyond the Electrodynamic Dust Shield remain low-TRL and few",
+      "category": "active",
+      "target_systems": ["general", "optics_sensors", "solar_arrays"],
+      "source": "Roadmap Key Observation — active-mitigation diversity",
+      "page": 4
+    },
+    {
+      "id": "OBS-PASSIVE",
+      "area": "Limited availability of passive dust mitigation solutions (industry-developed, not broadly shared)",
+      "category": "passive",
+      "target_systems": ["general", "EVA_suits"],
+      "source": "Roadmap Key Observation — passive-mitigation availability",
+      "page": 4
+    },
+    {
+      "id": "OBS-ENV",
+      "area": "Lunar dust environment poorly understood; significant data gap; simulants are imperfect analogs",
+      "category": "characterization",
+      "target_systems": ["general"],
+      "source": "Roadmap Key Observation — environment knowledge gap",
+      "page": 4
+    }
+  ]
+}
