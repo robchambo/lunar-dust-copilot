@@ -54,24 +54,43 @@ def _page_number(source_location: str) -> int | None:
     return int(m.group()) if m else None
 
 
-def select_context(pages: List[dict], claim: Claim) -> str:
-    """Return the ±CONTEXT_PAGES window around the claim's cited page.
+def _normalize(s: str) -> str:
+    return re.sub(r"\s+", " ", (s or "").lower()).strip()
 
-    Falls back to the page containing the evidence quote, then to the opening
-    pages, so the verifier always receives something to check against.
+
+def locate_quote_page(pages: List[dict], quote: str) -> int | None:
+    """Find the page that actually contains the verbatim evidence quote.
+
+    Progressively shorter normalised prefixes tolerate minor whitespace/OCR
+    differences. Returns the true page, which is authoritative — the model's
+    cited page number is not (it drifts, especially in long documents).
     """
-    by_num = {p["page"]: p for p in pages}
-    center = _page_number(claim.source_location)
+    q = _normalize(quote)
+    for length in (80, 50, 30):
+        needle = q[:length]
+        if len(needle) < 12:
+            continue
+        for p in pages:
+            if needle in _normalize(p["text"]):
+                return p["page"]
+    return None
 
+
+def select_context(pages: List[dict], claim: Claim) -> str:
+    """Return the ±CONTEXT_PAGES window centred on where the quote actually is.
+
+    Priority: the page containing the verbatim quote > the cited page number >
+    the opening pages. Centring on the located quote fixes false "unsupported"
+    verdicts caused by drifted page citations.
+    """
+    if not pages:
+        return ""
+    by_num = {p["page"]: p for p in pages}
+    center = locate_quote_page(pages, claim.evidence_quote)
     if center is None:
-        needle = (claim.evidence_quote or "")[:40].strip().lower()
-        if needle:
-            for p in pages:
-                if needle in p["text"].lower():
-                    center = p["page"]
-                    break
+        center = _page_number(claim.source_location)
     if center is None:
-        center = pages[0]["page"] if pages else 1
+        center = pages[0]["page"]
 
     lo, hi = center - CONTEXT_PAGES, center + CONTEXT_PAGES
     window = [by_num[n] for n in range(lo, hi + 1) if n in by_num]

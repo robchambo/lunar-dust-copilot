@@ -80,6 +80,17 @@ def test_select_context_caps_length():
     assert len(ctx) <= 12_000
 
 
+def test_select_context_quote_location_beats_drifted_citation():
+    # The quote really lives on page 8, but the model mis-cited "p. 2".
+    pages = [{"page": i, "text": f"page {i} filler"} for i in range(1, 11)]
+    pages[7]["text"] = "the shield removed dust from the radiator surface"
+    ctx = select_context(
+        pages, _claim(source_location="p. 2", evidence_quote="the shield removed dust")
+    )
+    assert "[page 8]" in ctx        # centred on the true quote page
+    assert "[page 2]" not in ctx    # not on the drifted citation
+
+
 # --- knowledge-base join ---------------------------------------------------
 
 def test_join_kb_counts_and_reject_rate():
