@@ -10,12 +10,12 @@ from dustcopilot.synthesize import report as rpt
 
 def _kb(cid, technique="electrodynamic dust shield", system="optics_sensors",
         category="active", maturity="lab_demo", verdict="CONFIRMED", quant=None,
-        quote="removed dust"):
+        quote="removed dust", reason="r"):
     return KBEntry(
         claim_id=cid, doc_id=cid.split(":")[0], technique=technique, category=category,
         target_system=system, material_or_mechanism="mechanism", test_environment="JSC-1A, vacuum",
         maturity=maturity, quantitative_result=quant, evidence_quote=quote, source_location="p. 5",
-        verdict=Verdict(claim_id=cid, verdict=verdict, reason="r"),
+        verdict=Verdict(claim_id=cid, verdict=verdict, reason=reason),
     )
 
 
@@ -77,5 +77,39 @@ def test_render_html_smoke_contains_sections():
     stats = {"total_claims": 1, "confirmed": 1, "refuted": 0, "unsupported": 0, "reject_rate": 0.0}
     html = rpt.render_html(entries, corpus, matrix, gaps, stats)
     assert html.startswith("<!doctype html>")
-    for token in ("Coverage matrix", "Gap map", "reject rate", "ntrs.nasa.gov", "electrodynamic dust shield"):
-        assert token in html
+    for token in (
+        "fact-check itself",            # thesis hero (statement, not question)
+        "method demonstration",         # honest demo framing
+        "corpus-agnostic",              # Blue-Origin-relevant value line
+        "survived verification",        # reliability headline
+        "Coverage of NASA's stated gaps",
+        "ntrs.nasa.gov",                # citation link
+        "electrodynamic dust shield",   # a claim
+    ):
+        assert token in html, token
+
+
+def test_select_refuted_examples_picks_distinct_docs_with_real_reasons():
+    entries = [
+        _kb("A:0", verdict="CONFIRMED"),
+        _kb("A:1", verdict="REFUTED", reason="the source says 90% of particles above 10 microns, not 90% overall"),
+        _kb("B:0", verdict="REFUTED", reason="the passage names EVA suits, not the radiator system claimed here"),
+        _kb("C:0", verdict="REFUTED", reason="short"),  # reason too short → skipped
+    ]
+    picks = rpt.select_refuted_examples(entries, n=2)
+    assert {p.doc_id for p in picks} == {"A", "B"}     # distinct docs, substantive reasons
+
+
+def test_render_html_shows_caught_in_the_act_example():
+    entries = [
+        _kb("ROADMAP:0", verdict="CONFIRMED"),
+        _kb("GAIER:0", technique="boot brushing", quant="90% removal", verdict="REFUTED",
+            quote="crews brushed the suits", reason="the passage says brushing was only partly effective and left fines embedded"),
+    ]
+    corpus = [{"doc_id": "GAIER", "title": "Apollo TM", "kind": "url",
+               "url": "https://example.gov/gaier", "n_pages": 74, "license_note": "public domain"}]
+    html = rpt.render_html(entries, corpus, mtx.build_matrix(entries), [], {
+        "total_claims": 2, "confirmed": 1, "refuted": 1, "unsupported": 0, "reject_rate": 0.5})
+    assert "Caught in the act" in html
+    assert "Verifier rejected it" in html
+    assert "only partly effective" in html   # the real reason is shown verbatim

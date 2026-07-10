@@ -49,6 +49,32 @@ def _e(s) -> str:
     return html.escape(str(s if s is not None else ""))
 
 
+def select_refuted_examples(entries, n: int = 2):
+    """Pick real refuted claims with substantive reasons, from distinct docs.
+
+    These are the verbatim 'caught in the act' examples — the single most
+    convincing evidence that a naive prompt produces confident, wrong output.
+    """
+    refs = [
+        e for e in entries
+        if e.verdict.verdict == "REFUTED" and len(e.verdict.reason or "") > 40
+    ]
+    refs.sort(key=lambda e: -len(e.verdict.reason or ""))
+    out, seen = [], set()
+    for e in refs:
+        if e.doc_id not in seen:
+            seen.add(e.doc_id)
+            out.append(e)
+        if len(out) >= n:
+            return out
+    for e in refs:                     # top up if too few distinct docs
+        if e not in out:
+            out.append(e)
+        if len(out) >= n:
+            break
+    return out
+
+
 def render_html(entries, corpus, matrix, gaps, stats) -> str:
     docs = {d["doc_id"]: d for d in corpus}
 
@@ -105,6 +131,33 @@ def render_html(entries, corpus, matrix, gaps, stats) -> str:
         )
 
     rr = stats.get("reject_rate", 0.0)
+    reject = stats.get("refuted", 0) + stats.get("unsupported", 0)
+
+    # "Caught in the act" — real refuted claims, verbatim.
+    caught = ""
+    examples = select_refuted_examples(entries)
+    if examples:
+        cards = ""
+        for e in examples:
+            claim = _e(e.technique)
+            if e.quantitative_result:
+                claim += f" — {_e(e.quantitative_result)}"
+            reason = e.verdict.reason or ""
+            reason = reason if len(reason) <= 240 else reason[:237] + "…"
+            cards += (
+                "<div class='cx'>"
+                f"<div class='cl'><span class='k'>Model claimed</span> {claim} "
+                f"<span class='dim'>(for {_e(SYSTEM_LABEL.get(e.target_system, e.target_system))})</span></div>"
+                f"<div class='cl'><span class='k'>citing</span> “{_e(e.evidence_quote)}” "
+                f"<span class='dim'>({_e(e.source_location)}, {src_link(e.claim_id)})</span></div>"
+                f"<div class='cl reject'><span class='k'>Verifier rejected it</span> {_e(reason)}</div>"
+                "</div>"
+            )
+        caught = (
+            "<div class='caught'><div class='ct'>Caught in the act — real claims the fast "
+            "model got wrong, and why the verifier threw them out</div>" + cards + "</div>"
+        )
+
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -156,37 +209,89 @@ th,td{{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vert
 a{{color:var(--accent)}}
 code{{font-family:ui-monospace,Menlo,monospace;font-size:.85em;background:color-mix(in srgb,var(--soft) 14%,transparent);padding:1px 5px;border-radius:5px}}
 footer{{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);color:var(--soft);font-size:.82rem}}
+.why{{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);
+ border-radius:10px;padding:18px 22px;margin:24px 0}}
+.why .why-t{{font-weight:700;margin-bottom:10px}}
+.why ul{{margin:0;padding-left:20px}} .why li{{margin:6px 0}}
+.demo{{background:color-mix(in srgb,var(--thin) 12%,transparent);
+ border:1px solid color-mix(in srgb,var(--thin) 40%,transparent);border-radius:10px;
+ padding:14px 18px;margin:22px 0;font-size:.9rem}}
+.callout{{background:color-mix(in srgb,var(--absent) 9%,transparent);
+ border:1px solid color-mix(in srgb,var(--absent) 28%,transparent);border-radius:10px;
+ padding:16px 20px;margin:18px 0;font-size:.95rem}}
+.deck{{font-size:1.05rem;margin:2px 0 14px}}
+.legend{{font-size:.78rem;color:var(--soft);margin:2px 0 10px}}
+.legend .mono{{color:var(--ink)}}
+.caught{{margin:18px 0}}
+.caught .ct{{font-weight:700;margin-bottom:8px}}
+.cx{{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--absent);
+ border-radius:10px;padding:14px 18px;margin:10px 0;font-size:.92rem}}
+.cx .cl{{margin:5px 0}}
+.cx .k{{display:inline-block;min-width:120px;font-size:.72rem;text-transform:uppercase;
+ letter-spacing:.05em;color:var(--soft);font-weight:700}}
+.cx .reject .k{{color:var(--absent)}}
 </style></head><body><div class="wrap">
 
-<h1>Lunar dust mitigation — corpus map &amp; gap analysis</h1>
-<p class="lede">A verified, cited knowledge base built from the public lunar dust-mitigation
-literature, and its coverage measured against NASA's Dust Mitigation Technology Roadmap.</p>
+<h1>I made an LLM fact-check itself — then measured what a naive read gets wrong.</h1>
+<p class="lede">A verified, cited knowledge base built over <strong>five public NASA dust-mitigation
+documents</strong>, to answer one question: <em>how much of what an LLM tells you about this literature
+can you actually trust?</em> Point a model at these documents with a straightforward prompt and, in
+this demo, <strong>{rr:.0%}</strong> of the claims it returns don't hold up against their own cited
+source. The fix is the point: a second model that sees only each claim and the passage it cites —
+<strong>not the first model's reasoning</strong> — and keeps the claim only if that passage actually
+supports it. Everything else is dropped, not displayed.</p>
 
-<div class="scope"><strong>Scope &amp; honesty.</strong> Public sources only. This tool does not
-invent mitigation techniques or make engineering claims of its own — it structures and
-fact-checks what the published literature states. Every claim below was extracted by one model
-and then <em>independently re-checked against its own source passage</em> by a second, skeptical
-model; only confirmed claims populate the matrix and gap map. "Coverage" means coverage
-<em>in this seed corpus</em>, not in all of the literature.</div>
-
-<h2>Verification</h2>
-<div class="stat-row">
-  <div class="stat hero"><div class="n">{stats.get('confirmed',0)}</div><div class="l">confirmed claims</div></div>
-  <div class="stat"><div class="n">{stats.get('refuted',0)}</div><div class="l">refuted</div></div>
-  <div class="stat"><div class="n">{stats.get('unsupported',0)}</div><div class="l">unsupported</div></div>
-  <div class="stat"><div class="n">{rr:.0%}</div><div class="l">reject rate</div></div>
+<div class="why">
+  <div class="why-t">What a prompt can't give you — however good the prompt</div>
+  <ul>
+    <li><strong>A measured trust rate on its own output.</strong> Every claim is re-checked against its
+    cited source by a second model that never sees the first model's reasoning — so “looks right” is
+    replaced by “the source actually says this,” with a number attached.</li>
+    <li><strong>Abstention as a designed output.</strong> Ask beyond these five documents and it returns
+    an explicit “not in the corpus” instead of a confident guess — every answer is bound to a cited passage.</li>
+    <li><strong>Results you can act on, not just read.</strong> It checkpoints every verified claim, so
+    hitting the cost ceiling or a crash resumes without re-paying for finished work — the same pipeline
+    runs over 5 documents or 500.</li>
+  </ul>
 </div>
-<p class="dim small">The reject rate is the headline integrity metric: it is the share of extracted
-claims the adversarial verifier threw out. A rate near 0% would mean the verifier is
-rubber-stamping; a very high rate would mean the extractor is over-producing.</p>
 
-<h2>Coverage matrix — technique × target system</h2>
-<p class="dim small">Confirmed claims only. Each cell shows the claim count and the highest maturity seen.</p>
+<div class="demo"><strong>This is a method demonstration, not a finished product.</strong> It runs on a
+deliberately small, fully public corpus (5 documents) to show the pipeline and its trustworthiness, not
+to survey dust-mitigation research; every coverage number below describes <em>this demo corpus only</em>.
+But the method is corpus-agnostic — point it at mission test logs, vendor reports, or requirements
+documents and the same verification layer does the same job.</div>
+
+<h2>The headline: how often a naive read is wrong</h2>
+<p class="deck"><strong>{stats.get('refuted',0)} of {stats.get('total_claims',0)} extracted claims were
+confident, cited — and wrong.</strong></p>
+<div class="stat-row">
+  <div class="stat hero"><div class="n">{stats.get('confirmed',0)}</div><div class="l">survived verification</div></div>
+  <div class="stat"><div class="n">{stats.get('refuted',0)}</div><div class="l">confident but wrong</div></div>
+  <div class="stat"><div class="n">{stats.get('unsupported',0)}</div><div class="l">source doesn't support it</div></div>
+  <div class="stat"><div class="n">{rr:.0%}</div><div class="l">rejected overall</div></div>
+</div>
+<p class="legend"><span class="mono">confident but wrong</span> = the source contradicts the claim ·
+<span class="mono">source doesn't support it</span> = the quote isn't in the source ·
+<span class="mono">rejected overall</span> = the sum of both, as a share of all {stats.get('total_claims',0)} claims.</p>
+<div class="callout">Of {stats.get('total_claims',0)} claims the fast model extracted, <strong>{reject}
+did not survive independent verification</strong>. The extractor runs a straightforward, good-faith
+prompt — <em>not</em> a strawman built to fail — so these are the claims a competent engineer's own
+prompt would also have trusted. The <strong>{stats.get('refuted',0)} “confident but wrong”</strong> ones
+are the dangerous kind: the model quoted a <em>real</em> passage but misstated what it said. Not obvious
+nonsense — plausible, cited, and wrong. Exactly what a “just prompt it” workflow hands an engineer as fact.</div>
+{caught}
+
+<h2>What survives — technique × target system</h2>
+<p class="dim small">The verified claims that made it through, organised into the map an engineer would
+actually query. Confirmed claims only; each cell shows the count and the highest maturity seen.</p>
 {matrix_html}
 
-<h2>Gap map — roadmap priorities vs corpus coverage</h2>
-<p class="dim small">Each NASA roadmap gap, and how much of this corpus addresses it.
-Least-covered first.</p>
+<h2>Coverage of NASA's stated gaps <span class="dim">(in this demo corpus)</span></h2>
+<p class="dim small">The capability shortfalls and priorities NASA lists in its <em>Dust Mitigation
+Technology Roadmap</em> (LSIC Fall 2024), transcribed with page references, and how much of <em>this
+five-document corpus</em> addresses each — least-covered first. On a real, wide corpus this same view
+becomes an actionable "where is the public literature thin against NASA's own priorities" map; here it
+demonstrates the analysis, not a literature-wide finding.</p>
 <div class="scroll"><table><thead><tr><th>Gap</th><th>Roadmap need</th><th>Coverage</th>
 <th class="num">#</th><th>Confirmed sources</th></tr></thead><tbody>{grows}</tbody></table></div>
 
@@ -198,7 +303,7 @@ Least-covered first.</p>
 <ol class="dim">
 <li><strong>Ingest</strong> — download public PDFs, extract text per page, record provenance (sha256, licence).</li>
 <li><strong>Extract (Haiku)</strong> — pull structured claims against a fixed schema; verbatim evidence quote + page for each.</li>
-<li><strong>Verify (Sonnet)</strong> — an adversarial reviewer re-checks each claim against only its source passage; CONFIRMED / REFUTED / UNSUPPORTED.</li>
+<li><strong>Verify (Sonnet)</strong> — a second model, shown only the claim and its cited passage (not the extractor's reasoning), tries to break it; CONFIRMED / REFUTED / UNSUPPORTED.</li>
 <li><strong>Synthesise</strong> — pivot confirmed claims into the matrix; diff against the roadmap's own gaps.</li>
 </ol>
 
@@ -212,23 +317,36 @@ not a dust-mitigation engineer — this tool is for the people who are.
 
 
 def render_markdown(stats, gaps) -> str:
+    total = stats.get("total_claims", 0)
+    reject = stats.get("refuted", 0) + stats.get("unsupported", 0)
     lines = [
-        "# Lunar Dust Mitigation — Research Copilot",
+        "# Lunar Dust Mitigation — I made an LLM fact-check itself",
         "",
-        "Verified, cited knowledge base over the public lunar dust-mitigation literature,",
-        "mapped against NASA's Dust Mitigation Technology Roadmap. Public sources only.",
+        "A verified, cited knowledge base built over **five public NASA dust-mitigation documents**,",
+        "to answer one question: *how much of what an LLM tells you about this literature can you trust?*",
+        f"A straightforward prompt over these documents returns claims that fail a check against their own",
+        f"cited source **{stats.get('reject_rate',0.0):.0%} of the time** (this demo). The fix: a second model",
+        "that sees only each claim and the passage it cites — not the first model's reasoning — and keeps",
+        "the claim only if that passage supports it. Everything else is dropped.",
         "",
-        "## Verification",
-        f"- Confirmed: **{stats.get('confirmed',0)}**",
-        f"- Refuted: {stats.get('refuted',0)} · Unsupported: {stats.get('unsupported',0)}",
-        f"- **Reject rate: {stats.get('reject_rate',0.0):.0%}** (headline integrity metric)",
+        "> **Method demonstration, not a finished product** — a deliberately small, fully public corpus",
+        "> (5 documents). Coverage numbers describe this demo corpus only. The method is corpus-agnostic:",
+        "> point it at test logs, vendor reports, or requirements docs and the same verification layer applies.",
         "",
-        "## Least-covered roadmap gaps (this corpus)",
+        "## The headline — how often a naive read is wrong",
+        f"- **{stats.get('refuted',0)} of {total}** extracted claims were confident, cited — and **wrong**",
+        "  (the source contradicts them). Not obvious nonsense; plausible, sourced-looking, and false —",
+        "  exactly what a 'just prompt it' workflow would ship as fact.",
+        f"- **{stats.get('unsupported',0)}** more couldn't be checked (the quote isn't in the source).",
+        f"- **{stats.get('confirmed',0)}** survived and populate the knowledge base "
+        f"(**{stats.get('reject_rate',0.0):.0%} rejected overall**).",
+        "",
+        "## Least-covered NASA gaps *(in this demo corpus)*",
     ]
     for g in gaps:
         if g["flag"] in ("absent", "thin"):
             lines.append(f"- `{g['id']}` **{g['flag']}** — {g['area']} (roadmap p.{g['page']})")
-    lines += ["", "See `report.html` for the full matrix and citations.", ""]
+    lines += ["", "See `report.html` for the full matrix, gap map, and citations.", ""]
     return "\n".join(lines)
 
 
