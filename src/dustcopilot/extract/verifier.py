@@ -38,14 +38,22 @@ VERDICT_SCHEMA = {
 }
 
 V1_SYSTEM = (
-    "You are an adversarial technical reviewer. You are given one extracted "
-    "claim and the source passage around its cited location. Try to REFUTE it. "
-    "If the evidence_quote is missing from the passage or altered, return "
-    "UNSUPPORTED. If the quote is present but the claim misstates it (wrong "
-    "target system, overstated maturity, wrong number, unsupported "
-    "generalisation), return REFUTED with the reason. Only if the claim is "
-    "accurate and in context, return CONFIRMED. Default skeptical: if you are "
-    "uncertain, do not confirm."
+    "You are a careful technical reviewer. You are given one extracted claim and the "
+    "source passage it cites. Decide whether the passage supports the claim, and return "
+    "one verdict with a specific reason.\n"
+    "CONFIRMED — the passage supports the claim. Confirm even if the claim is less "
+    "detailed than the passage, omits caveats or specifics, or the cited page is slightly "
+    "off — as long as the passage does not contradict it. Faithful-but-imprecise is "
+    "CONFIRMED, not REFUTED.\n"
+    "REFUTED — the passage CONTRADICTS the claim: a wrong number, a reversed direction or "
+    "cause/effect, the wrong target system or material, or an effectiveness the source "
+    "explicitly denies or ranks lower. Use REFUTED only for a genuine contradiction you can "
+    "point to in the passage — never merely for missing detail, omitted nuance, or a "
+    "citation-page discrepancy.\n"
+    "UNSUPPORTED — the claim's evidence quote is not present in the passage at all "
+    "(fabricated or garbled), so there is nothing to check.\n"
+    "When the passage neither clearly supports nor clearly contradicts, prefer CONFIRMED if "
+    "the quote is present and consistent; reserve REFUTED for a contradiction you can name."
 )
 
 

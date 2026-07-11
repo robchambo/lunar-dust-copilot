@@ -49,17 +49,29 @@ def _e(s) -> str:
     return html.escape(str(s if s is not None else ""))
 
 
-def select_refuted_examples(entries, n: int = 2):
-    """Pick real refuted claims with substantive reasons, from distinct docs.
+# Words that mark a genuine contradiction vs. an affirm-then-nitpick rejection.
+_CONTRA = ("contradict", "opposite", "revers", "wrong", "overstat", "misstat",
+           "incorrect", "denies", " not ", "actually", "only partly", "ranks", "mischaracter")
+_AFFIRM = ("quote is accurate", "accurately", "does describe", "confirms", "location discrepancy")
 
-    These are the verbatim 'caught in the act' examples — the single most
-    convincing evidence that a naive prompt produces confident, wrong output.
+
+def _contradiction_score(reason: str) -> int:
+    r = (reason or "").lower()
+    return sum(w in r for w in _CONTRA) - sum(w in r for w in _AFFIRM)
+
+
+def select_refuted_examples(entries, n: int = 2):
+    """Pick real refuted claims that are genuine contradictions, from distinct docs.
+
+    These are the verbatim 'caught in the act' examples — the single most convincing
+    evidence that a naive prompt produces confident, wrong output. Prefer reasons that
+    name a real contradiction over ones that affirm the claim then nitpick.
     """
     refs = [
         e for e in entries
         if e.verdict.verdict == "REFUTED" and len(e.verdict.reason or "") > 40
     ]
-    refs.sort(key=lambda e: -len(e.verdict.reason or ""))
+    refs.sort(key=lambda e: (-_contradiction_score(e.verdict.reason), -len(e.verdict.reason or "")))
     out, seen = [], set()
     for e in refs:
         if e.doc_id not in seen:
