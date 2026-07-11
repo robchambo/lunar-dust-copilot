@@ -249,7 +249,8 @@ footer{{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);color:
 documents</strong>, to answer one question: <em>how much of what an LLM tells you about this literature
 can you actually trust?</em> Point a model at these documents with a straightforward prompt and, in
 this demo, <strong>{rr:.0%}</strong> of the claims it returns don't hold up against their own cited
-source. The fix is the point: a second model that sees only each claim and the passage it cites —
+source — and they are indistinguishable from the ones that do: same confidence, same citations. The
+fix is the point: a second model that sees only each claim and the passage it cites —
 <strong>not the first model's reasoning</strong> — and keeps the claim only if that passage actually
 supports it. Everything else is dropped, not displayed.</p>
 
@@ -273,24 +274,26 @@ to survey dust-mitigation research; every coverage number below describes <em>th
 But the method is corpus-agnostic — point it at mission test logs, vendor reports, or requirements
 documents and the same verification layer does the same job.</div>
 
-<h2>The headline: how often a naive read is wrong</h2>
-<p class="deck"><strong>{stats.get('refuted',0)} of {stats.get('total_claims',0)} extracted claims were
-confident, cited — and wrong.</strong></p>
+<h2>The headline: you can't tell the wrong ones apart</h2>
+<p class="deck"><strong>{reject} of {stats.get('total_claims',0)} claims ({rr:.0%}) were fabricated or
+contradicted their own source</strong> — and they look exactly like the {stats.get('confirmed',0)} that
+held up: same confidence, same citations.</p>
 <div class="stat-row">
-  <div class="stat hero"><div class="n">{stats.get('confirmed',0)}</div><div class="l">survived verification</div></div>
-  <div class="stat"><div class="n">{stats.get('refuted',0)}</div><div class="l">confident but wrong</div></div>
-  <div class="stat"><div class="n">{stats.get('unsupported',0)}</div><div class="l">source doesn't support it</div></div>
-  <div class="stat"><div class="n">{rr:.0%}</div><div class="l">rejected overall</div></div>
+  <div class="stat hero"><div class="n">{stats.get('confirmed',0)}</div><div class="l">verified faithful to source</div></div>
+  <div class="stat"><div class="n">{stats.get('refuted',0)}</div><div class="l">contradicted by their source</div></div>
+  <div class="stat"><div class="n">{stats.get('unsupported',0)}</div><div class="l">quote not in the source</div></div>
+  <div class="stat"><div class="n">{reject}</div><div class="l">you could not have trusted</div></div>
 </div>
-<p class="legend"><span class="mono">confident but wrong</span> = the source contradicts the claim ·
-<span class="mono">source doesn't support it</span> = the quote isn't in the source ·
-<span class="mono">rejected overall</span> = the sum of both, as a share of all {stats.get('total_claims',0)} claims.</p>
-<div class="callout">Of {stats.get('total_claims',0)} claims the fast model extracted, <strong>{reject}
-did not survive independent verification</strong>. The extractor runs a straightforward, good-faith
-prompt — <em>not</em> a strawman built to fail — so these are the claims a competent engineer's own
-prompt would also have trusted. The <strong>{stats.get('refuted',0)} “confident but wrong”</strong> ones
-are the dangerous kind: the model quoted a <em>real</em> passage but misstated what it said. Not obvious
-nonsense — plausible, cited, and wrong. Exactly what a “just prompt it” workflow hands an engineer as fact.</div>
+<p class="legend"><span class="mono">contradicted</span> = the source says something different ·
+<span class="mono">quote not in the source</span> = the cited text isn't there (fabricated or garbled) ·
+together, {reject} of {stats.get('total_claims',0)} — roughly one in {max(1, round(stats.get('total_claims',1)/max(reject,1)))}.</p>
+<div class="callout">The {reject} that failed aren't obvious nonsense — they're <em>subtle</em>: a method
+the model ranked “most effective” that its source ranks second; a fix it said “reduced stiffening” that
+the source says did the opposite; an equation it called “nonlinear” that is linear. A naive read hands
+you all {stats.get('total_claims',0)} mixed together, confident and cited, with no way to tell which to
+trust. The extractor ran a straightforward, good-faith prompt — <em>not</em> a strawman built to fail —
+so these are errors a competent engineer's own prompt would also have made, and trusted. This is the
+layer that separates them.</div>
 {caught}
 
 <h2>What survives — technique × target system</h2>
@@ -345,13 +348,13 @@ def render_markdown(stats, gaps) -> str:
         "> (5 documents). Coverage numbers describe this demo corpus only. The method is corpus-agnostic:",
         "> point it at test logs, vendor reports, or requirements docs and the same verification layer applies.",
         "",
-        "## The headline — how often a naive read is wrong",
-        f"- **{stats.get('refuted',0)} of {total}** extracted claims were confident, cited — and **wrong**",
-        "  (the source contradicts them). Not obvious nonsense; plausible, sourced-looking, and false —",
-        "  exactly what a 'just prompt it' workflow would ship as fact.",
-        f"- **{stats.get('unsupported',0)}** more couldn't be checked (the quote isn't in the source).",
-        f"- **{stats.get('confirmed',0)}** survived and populate the knowledge base "
-        f"(**{stats.get('reject_rate',0.0):.0%} rejected overall**).",
+        "## The headline — you can't tell the wrong ones apart",
+        f"- **{reject} of {total} claims ({stats.get('reject_rate',0.0):.0%})** were fabricated or contradicted",
+        f"  their own source — and they look exactly like the {stats.get('confirmed',0)} that held up:",
+        "  same confidence, same citations.",
+        "- The failures are **subtle**: a method the model ranked 'most effective' that its source ranks",
+        "  second; a fix it said 'reduced stiffening' that did the opposite; a 'nonlinear' equation that's linear.",
+        f"- A naive read hands you all {total} mixed together, with no way to tell which to trust — this separates them.",
         "",
         "## Least-covered NASA gaps *(in this demo corpus)*",
     ]
