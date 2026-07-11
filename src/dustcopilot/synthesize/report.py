@@ -232,6 +232,7 @@ footer{{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);color:
  border:1px solid color-mix(in srgb,var(--absent) 28%,transparent);border-radius:10px;
  padding:16px 20px;margin:18px 0;font-size:.95rem}}
 .deck{{font-size:1.05rem;margin:2px 0 14px}}
+.hero-deck{{font-size:1.2rem;color:var(--ink);font-weight:500;margin:0 0 18px;max-width:60ch;line-height:1.45}}
 .legend{{font-size:.78rem;color:var(--soft);margin:2px 0 10px}}
 .legend .mono{{color:var(--ink)}}
 .caught{{margin:18px 0}}
@@ -244,13 +245,13 @@ footer{{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);color:
 .cx .reject .k{{color:var(--absent)}}
 </style></head><body><div class="wrap">
 
-<h1>Confident, cited — and wrong. The verification layer that catches it.</h1>
+<h1>Can you trust an LLM to read the literature?</h1>
+<p class="hero-deck">A lot of what it tells you is confident, cited — and wrong. This is the layer that catches it.</p>
 <p class="lede">A verified, cited knowledge base built over <strong>five public NASA dust-mitigation
-documents</strong>, to answer one question: <em>how much of what an LLM tells you about this literature
-can you actually trust?</em> Point a model at these documents with a straightforward prompt and, in
-this demo, <strong>{rr:.0%}</strong> of the claims it returns don't hold up against their own cited
-source — and they are indistinguishable from the ones that do: same confidence, same citations. The
-fix is the point: a second model that sees only each claim and the passage it cites —
+documents</strong>. Point a model at them with a straightforward prompt and, in this demo,
+<strong>{rr:.0%}</strong> of the claims it returns don't hold up against their own cited source — and
+they are indistinguishable from the ones that do: same confidence, same citations. The fix is the
+point: a second model that sees only each claim and the passage it cites —
 <strong>not the first model's reasoning</strong> — and keeps the claim only if that passage actually
 supports it. Everything else is dropped, not displayed.</p>
 
@@ -335,10 +336,11 @@ def render_markdown(stats, gaps) -> str:
     total = stats.get("total_claims", 0)
     reject = stats.get("refuted", 0) + stats.get("unsupported", 0)
     lines = [
-        "# Confident, cited — and wrong: a verification layer for LLM-read literature",
+        "# Can you trust an LLM to read the literature?",
         "",
-        "A verified, cited knowledge base built over **five public NASA dust-mitigation documents**,",
-        "to answer one question: *how much of what an LLM tells you about this literature can you trust?*",
+        "A lot of what it tells you is confident, cited — and wrong. This is the layer that catches it.",
+        "",
+        "A verified, cited knowledge base built over **five public NASA dust-mitigation documents**.",
         f"A straightforward prompt over these documents returns claims that fail a check against their own",
         f"cited source **{stats.get('reject_rate',0.0):.0%} of the time** (this demo). The fix: a second model",
         "that sees only each claim and the passage it cites — not the first model's reasoning — and keeps",
