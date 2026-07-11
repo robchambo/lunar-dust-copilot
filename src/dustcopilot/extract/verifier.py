@@ -52,6 +52,12 @@ V1_SYSTEM = (
     "citation-page discrepancy.\n"
     "UNSUPPORTED — the claim's evidence quote is not present in the passage at all "
     "(fabricated or garbled), so there is nothing to check.\n"
+    "Check the SPECIFIC assertion the claim makes — its figure, ranking, direction, or "
+    "effectiveness — against the passage. If the passage states a different value for that "
+    "same attribute (e.g. the claim says a method was 'most effective' but the passage ranks "
+    "it second), that is a contradiction — REFUTE, even though the quote is on-topic. It is not "
+    "enough for the quote to be present and roughly relevant; the passage must actually support "
+    "the specific thing the claim asserts.\n"
     "When the passage neither clearly supports nor clearly contradicts, prefer CONFIRMED if "
     "the quote is present and consistent; reserve REFUTED for a contradiction you can name."
 )
@@ -133,7 +139,10 @@ def verify_claim(claim: Claim, pages: List[dict], tracker: CostTracker) -> Verdi
             max_tokens=VERIFY_MAX_TOKENS,
             tracker=tracker,
             label=f"verify:{claim.claim_id}",
-            thinking={"type": "disabled"},  # keep the pass cheap; prompt carries the rigor
+            # A faithfulness judge must reason, not pattern-match. Light reasoning lets it
+            # actually compare the claim's specific assertion against the passage (catching
+            # e.g. "most effective" vs "second") without the earlier pedantry.
+            thinking={"type": "adaptive"},
         )
     except ValueError:
         parsed = None
