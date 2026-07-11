@@ -1,0 +1,1928 @@
+[
+  {
+    "claim_id": "GAIER:0",
+    "doc_id": "GAIER",
+    "technique": "Brushing with mechanical brush (bristle brush)",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "thermal control surfaces (paint S-13 and aluminized FEP Teflon)",
+    "test_environment": "ground-based thermal testing (Northrop Space Laboratories, 1967)",
+    "maturity": "lab_demo",
+    "quantitative_result": "Most effective among tested removal methods; mechanical bristle brush eventually chosen to fly primarily due to lower weight",
+    "evidence_quote": "Of these trials the jet and plate was the most effective, followed by the mechanical brush, the jet and shield...the mechanical bristle brush was eventually chosen to fly, primarily due to its lower weight.",
+    "source_location": "p6, Pre-Apollo Thermal Testing section",
+    "verdict": {
+      "claim_id": "GAIER:0",
+      "verdict": "REFUTED",
+      "reason": "The passage states that in the final functional trials, the jet and plate was the most effective method, with the mechanical brush ranking second ('followed by the mechanical brush'). The claim asserts the mechanical brush was 'most effective among tested removal methods,' which contradicts the passage's explicit ranking, even though it correctly notes the brush was chosen to fly due to lower weight."
+    }
+  },
+  {
+    "claim_id": "GAIER:1",
+    "doc_id": "GAIER",
+    "technique": "Vibrating surface to remove dust",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "radiator surfaces",
+    "test_environment": "ground-based thermal testing (Northrop Space Laboratories, 1967)",
+    "maturity": "lab_demo",
+    "quantitative_result": "Vibration was least effective; fine particles not substantially removed even at resonant frequency",
+    "evidence_quote": "The results of vibration tests were even worse...the fine particles were not substantially removed.",
+    "source_location": "p6, Pre-Apollo Thermal Testing section",
+    "verdict": {
+      "claim_id": "GAIER:1",
+      "verdict": "CONFIRMED",
+      "reason": "The passage states that vibration tests were 'even worse' than jet tests, and explicitly says fine particles were not substantially removed even at resonant frequency, matching the evidence quote almost verbatim. It also ranks the vibrating plate as least effective in the final functional evaluation (jet and plate most effective, then brush, then jet and shield, then vibrating plate), supporting the claim that vibration was least effective."
+    }
+  },
+  {
+    "claim_id": "GAIER:2",
+    "doc_id": "GAIER",
+    "technique": "Nitrogen jet (compressed gas) to remove dust",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "radiator surfaces",
+    "test_environment": "ground-based thermal testing with fine basaltic dust simulant",
+    "maturity": "lab_demo",
+    "quantitative_result": "Almost totally ineffective; 15 sec at 10 psi reduced absorptance by only 2% (0.245 to 0.239)",
+    "evidence_quote": "Fine dust (<34 \u00b5m) with an initial dust coverage of 4.5 percent had initial absorptance of 0.245. After blowing with 10 psi nitrogen for 15 sec, absorptance was only reduced by 2 percent to 0.239.",
+    "source_location": "p6, Pre-Apollo Thermal Testing section",
+    "verdict": {
+      "claim_id": "GAIER:2",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states that nitrogen jet blowing 'proved almost totally ineffective with small particle sizes,' with fine dust (<34 \u00b5m) initial absorptance of 0.245 reduced by only 2 percent to 0.239 after 15 sec at 10 psi nitrogen, matching the claim's quantitative result and effectiveness assessment."
+    }
+  },
+  {
+    "claim_id": "GAIER:3",
+    "doc_id": "GAIER",
+    "technique": "Jet and shield to remove dust",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "radiator surfaces",
+    "test_environment": "ground-based thermal testing (Northrop Space Laboratories, 1967)",
+    "maturity": "lab_demo",
+    "quantitative_result": "Effective but not completely; ranked second after jet and plate in functional test",
+    "evidence_quote": "Of these trials the jet and plate was the most effective, followed by the mechanical brush, the jet and shield, and finally the vibrating plate. None were completely effective.",
+    "source_location": "p6, Pre-Apollo Thermal Testing section",
+    "verdict": {
+      "claim_id": "GAIER:3",
+      "verdict": "CONFIRMED",
+      "reason": "The passage states 'jet and plate was the most effective, followed by the mechanical brush, the jet and shield, and finally the vibrating plate. None were completely effective.' This confirms jet and shield ranked third overall (second among removal after jet and plate, ahead of vibrating plate), and was effective but not completely effective, matching the claim's assertion."
+    }
+  },
+  {
+    "claim_id": "GAIER:4",
+    "doc_id": "GAIER",
+    "technique": "Electrostatic curtain, electrostatic surface, spinning shield, spinning surface considered as dust removal strategies",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "thermal control surfaces",
+    "test_environment": "theoretical analysis",
+    "maturity": "concept",
+    "quantitative_result": null,
+    "evidence_quote": "Eight different strategies were considered to remove dust from radiator surfaces including brushing, an electrostatic curtain, an electrostatic surface, jet and shield, jet and surface, spinning shield, spinning surface, and vibrating surface.",
+    "source_location": "p6, Pre-Apollo Thermal Testing section",
+    "verdict": {
+      "claim_id": "GAIER:4",
+      "verdict": "CONFIRMED",
+      "reason": "The passage exactly states 'Eight different strategies were considered to remove dust from radiator surfaces including brushing, an electrostatic curtain, an electrostatic surface, jet and shield, jet and surface, spinning shield, spinning surface, and vibrating surface,' matching the claim's listed techniques, target system, and evidence quote."
+    }
+  },
+  {
+    "claim_id": "GAIER:5",
+    "doc_id": "GAIER",
+    "technique": "Lunar Roving Vehicle wheel fenders to contain dust",
+    "category": "operational",
+    "target_system": "general",
+    "material_or_mechanism": "LRV fender design",
+    "test_environment": "vacuum chamber (few Torr) with simulated lunar dust (LSS-4) during parabolic flight (one-sixth g on C-135A aircraft)",
+    "maturity": "lab_demo",
+    "quantitative_result": "Complete fender coverage minimized dust elevation; fenders proven necessary",
+    "evidence_quote": "It was found that dust caused as many problems as the most pessimistic predictions, and established the absolute necessity of fenders. It also found that the more complete the coverage of the wheel by the fenders, the less dust was elevated.",
+    "source_location": "p7, Ground-Based LRV Wheel Testing section",
+    "verdict": {
+      "claim_id": "GAIER:5",
+      "verdict": "CONFIRMED",
+      "reason": "The passage's evidence quote directly states that dust testing established the absolute necessity of fenders and that more complete fender coverage of the wheel resulted in less dust elevation, matching the claim's assertion about fender coverage minimizing dust and fenders being proven necessary."
+    }
+  },
+  {
+    "claim_id": "GAIER:6",
+    "doc_id": "GAIER",
+    "technique": "Chromel-R woven into boots and gloves for abrasion resistance",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "lunar boots and gloves",
+    "test_environment": "lunar surface (Apollo 12-17)",
+    "maturity": "flown_operational",
+    "quantitative_result": null,
+    "evidence_quote": "The 'super beta cloth' outer covering was not very abrasion resistant, so Chromel-R was woven into the lunar boots and gloves, which could expect to see the most abrasion.",
+    "source_location": "p10, EMS Modifications for Dust Abatement section",
+    "verdict": {
+      "claim_id": "GAIER:6",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly quotes the exact text used as evidence, confirming that Chromel-R was woven into lunar boots and gloves because the super beta cloth outer covering lacked abrasion resistance, matching the claim's technique, target system (EVA suits), and flown/operational status."
+    }
+  },
+  {
+    "claim_id": "GAIER:7",
+    "doc_id": "GAIER",
+    "technique": "Silicone RTV-630 soles and finger tips for abrasion resistance",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "boot soles and glove finger tips",
+    "test_environment": "lunar surface (Apollo missions)",
+    "maturity": "flown_operational",
+    "quantitative_result": null,
+    "evidence_quote": "The boots and gloves also used the abrasion-resistant silicone RTV-630 for the soles and finger tips.",
+    "source_location": "p10, EMS Modifications for Dust Abatement section",
+    "verdict": {
+      "claim_id": "GAIER:7",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states 'The boots and gloves also used the abrasion-resistant silicone RTV-630 for the soles and finger tips,' matching the claim's evidence quote verbatim and confirming this was an actual flown modification for abrasion resistance in EVA suits."
+    }
+  },
+  {
+    "claim_id": "GAIER:8",
+    "doc_id": "GAIER",
+    "technique": "Nylon bristle brush provided to dust off suits and visors",
+    "category": "active",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "suit outer surface and faceplates",
+    "test_environment": "lunar surface (Apollo 11-17)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Effective for coarse grain material but not effective for fine grain; possible dust transfer issue in latter mission stages",
+    "evidence_quote": "A nylon bristle brush was provided to dust off the suits and visors. This was effective for removing the coarse grain material, but not very effective for the fine grain.",
+    "source_location": "p10, EMS Modifications for Dust Abatement section",
+    "verdict": {
+      "claim_id": "GAIER:8",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly states the exact quote used as evidence: the nylon bristle brush was effective for coarse grain material but not effective for fine grain, and notes the possibility that in later mission stages the single brush might have transferred nearly as much dust as it removed. This matches all elements of the claim's quantitative_result."
+    }
+  },
+  {
+    "claim_id": "GAIER:9",
+    "doc_id": "GAIER",
+    "technique": "Wet wipes for cleaning skin and equipment inside LM",
+    "category": "active",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "suit and equipment surfaces",
+    "test_environment": "lunar surface and LM interior (Apollo missions)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Reportedly effective inside LM but could not be used outside in lunar environment",
+    "evidence_quote": "Wet wipes were provided for use inside the LM, and these reportedly were effective to clean off skin and equipment. However, they could not be used outside in the lunar environment.",
+    "source_location": "p10, EMS Modifications for Dust Abatement section",
+    "verdict": {
+      "claim_id": "GAIER:9",
+      "verdict": "CONFIRMED",
+      "reason": "The passage exactly states that wet wipes were provided for use inside the LM, were reportedly effective to clean off skin and equipment, but could not be used outside in the lunar environment, matching the claim's quantitative result and evidence quote verbatim."
+    }
+  },
+  {
+    "claim_id": "GAIER:10",
+    "doc_id": "GAIER",
+    "technique": "Cleaning and re-lubricating zippers and seals with Krytox oil and grease between EVAs",
+    "category": "active",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "suit zippers, helmet and glove disconnect seals",
+    "test_environment": "lunar surface (Apollo 12-17)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Helped but not completely effective at preventing mechanism clogging or seal leaking",
+    "evidence_quote": "In between EVAs, the zippers and helmet and glove disconnect seals were cleaned and re-lubricated with Krytox oil and grease. Although this helped, it was not completely effective either to keep mechanisms from clogging or to keep the seals from leaking.",
+    "source_location": "p10, EMS Modifications for Dust Abatement section",
+    "verdict": {
+      "claim_id": "GAIER:10",
+      "verdict": "CONFIRMED",
+      "reason": "The passage exactly matches the claim's evidence quote, stating that cleaning and re-lubricating zippers and helmet/glove disconnect seals with Krytox oil and grease between EVAs helped but was not completely effective at preventing mechanism clogging or seal leaking."
+    }
+  },
+  {
+    "claim_id": "GAIER:11",
+    "doc_id": "GAIER",
+    "technique": "Fabric covering on wrist bearings and rotational hardware connectors",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "wrist bearings and rotational connectors",
+    "test_environment": "lunar surface (Apollo 11-14)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Not totally effective at keeping out dust",
+    "evidence_quote": "The wrist bearings and rotational hardware connectors only had a fabric covering to keep out the dust, and these were not totally effective.",
+    "source_location": "p10, EMS Modifications for Dust Abatement section",
+    "verdict": {
+      "claim_id": "GAIER:11",
+      "verdict": "CONFIRMED",
+      "reason": "The passage contains the exact quote stating the wrist bearings and rotational hardware connectors only had fabric covering and were not totally effective at keeping out dust, matching the claim's assertion."
+    }
+  },
+  {
+    "claim_id": "GAIER:12",
+    "doc_id": "GAIER",
+    "technique": "Velcro-attached dust covers on suit connectors",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "connectors on front of EMS",
+    "test_environment": "lunar surface (Apollo 15-17)",
+    "maturity": "flown_operational",
+    "quantitative_result": null,
+    "evidence_quote": "When rover operations started with Apollo 15, dust covers that were attached with Velcro were added to the connectors on the front of the EMS.",
+    "source_location": "p10, EMS Modifications for Dust Abatement section",
+    "verdict": {
+      "claim_id": "GAIER:12",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly states that Velcro-attached dust covers were added to the connectors on the front of the EMS starting with Apollo 15 rover operations, matching the claim's technique, target system, and flown/operational status."
+    }
+  },
+  {
+    "claim_id": "GAIER:13",
+    "doc_id": "GAIER",
+    "technique": "Kicking dust off boots on ladder before re-entering LM",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "boot soles",
+    "test_environment": "lunar surface EVA (Apollo missions)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Standard practice that likely prevented slipping; effective at minimizing dust ingestion into spacecraft",
+    "evidence_quote": "It became standard practice for the astronauts to kick the excess dust off their boots on the ladder before they re-entered the LM in an attempt to keep as much dust as possible out of the spacecraft.",
+    "source_location": "p9, Loss of Traction section",
+    "verdict": {
+      "claim_id": "GAIER:13",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly quotes that kicking excess dust off boots on the ladder became standard practice to keep dust out of the spacecraft, and it further states this measure was likely enough to keep slipping from happening, matching both the practice and the claimed effectiveness for preventing slipping and minimizing dust ingestion."
+    }
+  },
+  {
+    "claim_id": "GAIER:14",
+    "doc_id": "GAIER",
+    "technique": "Small vacuum cleaner in command module to limit dust transfer from LM to CM",
+    "category": "active",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "Command Module vacuum system",
+    "test_environment": "lunar surface missions (Apollo 11-17)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Limited effectiveness; could not effectively filter fine particles",
+    "evidence_quote": "There was a small vacuum cleaner in the command module (CM) that was used to try to limit the dust transferred from the LM to the CM on docking, but it had limited effectiveness.",
+    "source_location": "p10, EMS Modifications for Dust Abatement section",
+    "verdict": {
+      "claim_id": "GAIER:14",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly states the exact quote: a small vacuum cleaner in the CM was used to try to limit dust transferred from the LM to the CM on docking, but it had limited effectiveness, matching the claim's assertion of limited effectiveness."
+    }
+  },
+  {
+    "claim_id": "GAIER:15",
+    "doc_id": "GAIER",
+    "technique": "Positive air flow from Command Module through LM hatch during docking",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "spacecraft ventilation systems",
+    "test_environment": "lunar surface missions (Apollo 12)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Worked to limit dust transfer to Command Module during docking",
+    "evidence_quote": "Before transfer to the command module, the spacecraft systems were configured to cause a positive gas flow from the command module through the hatch dump/relief valve in the lunar module.",
+    "source_location": "p20, Apollo 11 Mission Report references",
+    "verdict": {
+      "claim_id": "GAIER:15",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states that before transfer to the command module, spacecraft systems were configured to cause positive gas flow from the command module through the LM hatch dump/relief valve, as part of the dust control procedures during the Apollo 11 mission, matching the claim's evidence quote and technique description almost verbatim."
+    }
+  },
+  {
+    "claim_id": "GAIER:16",
+    "doc_id": "GAIER",
+    "technique": "Venting dust to space from LM",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "LM atmosphere management",
+    "test_environment": "lunar surface missions (Apollo 15-17)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Somewhat effective dust management strategy",
+    "evidence_quote": "Later Apollo missions were more cognizant of the problem, and dust management strategies such as venting to space and using water to wash down the LM proved to be somewhat effective.",
+    "source_location": "p11, Inhalation and Irritation section",
+    "verdict": {
+      "claim_id": "GAIER:16",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states 'Later Apollo missions were more cognizant of the problem, and dust management strategies such as venting to space and using water to wash down the LM proved to be somewhat effective,' which directly matches the claim's evidence quote and quantitative result. The claim's target system 'habitat_airlock' is loosely tied to the broader context of dust management discussed in that section, but the core assertion about venting to space being somewhat effective is verbatim supported."
+    }
+  },
+  {
+    "claim_id": "GAIER:17",
+    "doc_id": "GAIER",
+    "technique": "Water wash-down of LM to remove dust",
+    "category": "active",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "LM surfaces and equipment",
+    "test_environment": "lunar surface missions (Apollo 15-17)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Somewhat effective dust management strategy",
+    "evidence_quote": "Later Apollo missions were more cognizant of the problem, and dust management strategies such as venting to space and using water to wash down the LM proved to be somewhat effective.",
+    "source_location": "p11, Inhalation and Irritation section",
+    "verdict": {
+      "claim_id": "GAIER:17",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states that dust management strategies such as venting to space and using water to wash down the LM 'proved to be somewhat effective,' directly matching the claim's quantitative result and evidence quote verbatim."
+    }
+  },
+  {
+    "claim_id": "GAIER:18",
+    "doc_id": "GAIER",
+    "technique": "Steeper landing profile to reduce dust obscuration during descent",
+    "category": "operational",
+    "target_system": "landing_plume",
+    "material_or_mechanism": "Lunar Module descent trajectory",
+    "test_environment": "lunar surface landing (Apollo 14, 15, 16, 17)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Apollo 14 reported little difficulty seeing landing site; Apollo 15 and 16 still had difficulties suggesting site-dependent dust variation",
+    "evidence_quote": "In Apollo 14 the landing profile was adjusted to be more steep, and the astronauts reported little difficulty in seeing the landing site. However, this may have been due in part to the Apollo 14 landing site being intrinsically less dusty.",
+    "source_location": "p8, Vision Obscuration section",
+    "verdict": {
+      "claim_id": "GAIER:18",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly states that Apollo 14 used a steeper landing profile and reported little difficulty seeing the landing site, but notes this may be due to site being less dusty, and that Apollo 15 and 16 also used the steeper profile yet still reported difficulties seeing the landing site \u2014 matching the claim's quantitative_result exactly."
+    }
+  },
+  {
+    "claim_id": "GAIER:19",
+    "doc_id": "GAIER",
+    "technique": "Instrument landing procedures (automatic descent program)",
+    "category": "operational",
+    "target_system": "landing_plume",
+    "material_or_mechanism": "Lunar Module guidance and navigation systems",
+    "test_environment": "future missions (Apollo 13 software modification planned)",
+    "maturity": "concept",
+    "quantitative_result": null,
+    "evidence_quote": "Therefore, on Apollo 13, onboard software will be modified to permit reentry into an automatic descent program after manual modes have been exercised. This change will allow selection or redesignation of a suitable landing site, followed by automatic nulling of horizontal rates and automatic vertical descent from the resulting hover condition, which would occur at an altitude above appreciable dust effects.",
+    "source_location": "p22, Apollo 12 Mission Report, Instrument Landing Procedures section",
+    "verdict": {
+      "claim_id": "GAIER:19",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states the exact quoted text about modifying onboard software for Apollo 13 to permit reentry into an automatic descent program, allowing landing site redesignation and automatic vertical descent above dust effects. This directly supports the claim's description of the technique, its target (landing plume-induced visibility loss), and its conceptual maturity (planned future modification, not yet flown)."
+    }
+  },
+  {
+    "claim_id": "GAIER:20",
+    "doc_id": "GAIER",
+    "technique": "Brush or manual removal of dust from pressure garments",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Dust brush on pressure garment assembly",
+    "test_environment": "Apollo 14 lunar surface",
+    "maturity": "flown_operational",
+    "quantitative_result": "First layer of loose dust removed effectively",
+    "evidence_quote": "The brush that we had planned to use to brush the dust off the suits was effective. It did take off the first layer of loose dust.",
+    "source_location": "Apollo 14 Technical Crew Debriefing, page 10-38",
+    "verdict": {
+      "claim_id": "GAIER:20",
+      "verdict": "CONFIRMED",
+      "reason": "The passage at page 10-38 exactly matches the evidence quote, stating the brush was effective and took off the first layer of loose dust, directly supporting the claim."
+    }
+  },
+  {
+    "claim_id": "GAIER:21",
+    "doc_id": "GAIER",
+    "technique": "Stomping boots on ladder to remove dust",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Boot contact with LM ladder",
+    "test_environment": "Apollo 14 lunar surface",
+    "maturity": "flown_operational",
+    "quantitative_result": "Effective dust removal from boots",
+    "evidence_quote": "Jumping up and down on the footpad or stomping one's boots on the ladder is just as effective with respect to the boots themselves. Just banging the boots against the ladder is enough to shake off that dust.",
+    "source_location": "Apollo 14 Technical Crew Debriefing, page 10-38",
+    "verdict": {
+      "claim_id": "GAIER:21",
+      "verdict": "CONFIRMED",
+      "reason": "The passage quotes Shepard's Apollo 14 debriefing (page 10-38) stating that stomping boots on the ladder is 'just as effective' as jumping on the footpad for removing dust from boots, matching the claim's evidence quote and assertion exactly."
+    }
+  },
+  {
+    "claim_id": "GAIER:22",
+    "doc_id": "GAIER",
+    "technique": "Vacuum cleaner with detachable bags for suit and equipment cleaning",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Vacuum cleaner assembly",
+    "test_environment": "Apollo 14 and later missions",
+    "maturity": "flown_operational",
+    "quantitative_result": "Removes loose dust layer effectively",
+    "evidence_quote": "A vacuum cleaner with detachable bags was added to assist in removing lunar dust from suits and equipment prior to intravehicular transfer from the lunar module to the command module after lunar surface operations.",
+    "source_location": "NASA-TM-2005-213610, page A-2",
+    "verdict": {
+      "claim_id": "GAIER:22",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page A-2 exactly matches the evidence quote, confirming that a vacuum cleaner with detachable bags was used to remove lunar dust from suits and equipment prior to transfer, supporting the claim's technique, target system, and operational status. The claim's quantitative result ('removes loose dust layer effectively') is a reasonable generalization not contradicted by the passage."
+    }
+  },
+  {
+    "claim_id": "GAIER:23",
+    "doc_id": "GAIER",
+    "technique": "Vacuum cleaning with cabin fan filter in command module",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "Vacuum cleaner and cabin fan filter",
+    "test_environment": "Apollo 14 command module",
+    "maturity": "flown_operational",
+    "quantitative_result": "Removed multiple layers of dust; command module remarkably clean",
+    "evidence_quote": "A vacuum cleaner assembly and cabin fan filter, used for the first time, along with the normal decontamination procedures eliminated practically all of the objectionable dust such as that present after the Apollo 12 lunar docking.",
+    "source_location": "NASA-TM-2005-213610, page 7-14",
+    "verdict": {
+      "claim_id": "GAIER:23",
+      "verdict": "CONFIRMED",
+      "reason": "The evidence quote is verbatim from page 7-14 of the passage, describing the vacuum cleaner assembly and cabin fan filter eliminating 'practically all of the objectionable dust' after Apollo 12 lunar docking. This supports the claim's assertion that the technique removed dust effectively in the command module, consistent with the paraphrased quantitative result. No contradiction is present regarding the technique, target system, or effectiveness."
+    }
+  },
+  {
+    "claim_id": "GAIER:24",
+    "doc_id": "GAIER",
+    "technique": "Cabin fan with filter during dust ingress from lunar module",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "Cabin fan with filter",
+    "test_environment": "Apollo 15 command module",
+    "maturity": "flown_operational",
+    "quantitative_result": "Cleaned multiple layers of particulate matter",
+    "evidence_quote": "When the cabin fan was running with that filter, I thought it did an excellent job of cleaning the cabin. You could sure see the particulate matter floating around there after we finished the transfer.",
+    "source_location": "Apollo 15 Technical Crew Debriefing, page 13-8",
+    "verdict": {
+      "claim_id": "GAIER:24",
+      "verdict": "CONFIRMED",
+      "reason": "The evidence quote is verbatim from the Apollo 15 debrief at page 13-8, describing Scott's report that the cabin fan with a filter did an excellent job of cleaning particulate matter (dust) from the cabin after lunar module transfer, which matches the claim's description of the technique, its flown/operational status, and the qualitative cleaning result. No contradiction is present."
+    }
+  },
+  {
+    "claim_id": "GAIER:25",
+    "doc_id": "GAIER",
+    "technique": "Protective booties over PLSS connectors to prevent dust accumulation",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Protective booties (beta cloth)",
+    "test_environment": "Apollo 15 lunar surface",
+    "maturity": "flown_operational",
+    "quantitative_result": "Good protection from dirt on connectors",
+    "evidence_quote": "The booties which had been placed over the PLSS connectors were good protection from dirt. A recommendation would be to put booties over all the connectors or some sort of protective device.",
+    "source_location": "Apollo 15 Technical Crew Debriefing, page 10-27",
+    "verdict": {
+      "claim_id": "GAIER:25",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 10-27 explicitly states the exact quoted text: 'We found that the booties which had been placed over the PLSS connectors were good protection from dirt. A recommendation would be to put booties over all the connectors or some sort of protective device.' This directly supports the claim's description of the technique, target system, and quantitative result."
+    }
+  },
+  {
+    "claim_id": "GAIER:26",
+    "doc_id": "GAIER",
+    "technique": "Lubrication of wrist rings and helmet rings with dab of lubricant",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Lubricant on wrist/helmet rings",
+    "test_environment": "Apollo 15 lunar surface EVA",
+    "maturity": "flown_operational",
+    "quantitative_result": "Easy connections and sealing",
+    "evidence_quote": "We did lubricate all the wrist rings, connectors, and helmet rings on this one, which was easy. I think that little dab of lubrication material works just fine.",
+    "source_location": "Apollo 15 Technical Crew Debriefing, page 10-30",
+    "verdict": {
+      "claim_id": "GAIER:26",
+      "verdict": "CONFIRMED",
+      "reason": "The passage at page 10-30 exactly matches the evidence quote, confirming lubrication of wrist rings, connectors, and helmet rings was easy, and Irwin adds it 'paid off because it was very easy to make the connections,' supporting the claim's quantitative result of easy connections and sealing."
+    }
+  },
+  {
+    "claim_id": "GAIER:27",
+    "doc_id": "GAIER",
+    "technique": "Lens brush for cleaning camera and television optics",
+    "category": "operational",
+    "target_system": "optics_sensors",
+    "material_or_mechanism": "Lens brush on camera and TV lens",
+    "test_environment": "Apollo 15 lunar surface",
+    "maturity": "flown_operational",
+    "quantitative_result": "Very effective dust removal from optical surfaces",
+    "evidence_quote": "We used the lens brush on the cameras, and they were very good. It cleaned it off very well. The dust brush, to clean off the suits seemed to work pretty good. It got the gross dirt off.",
+    "source_location": "Apollo 15 Technical Crew Debriefing, page 10-65",
+    "verdict": {
+      "claim_id": "GAIER:27",
+      "verdict": "CONFIRMED",
+      "reason": "The passage at page 10-65 exactly matches the evidence quote, confirming the lens brush was used effectively on cameras and TV optics, cleaning them off very well, supporting the claim's assertion of effective dust removal from optical surfaces."
+    }
+  },
+  {
+    "claim_id": "GAIER:28",
+    "doc_id": "GAIER",
+    "technique": "Dust protectors on thumper selector switch and firing switch actuator",
+    "category": "operational",
+    "target_system": "mechanisms",
+    "material_or_mechanism": "Dust protection covers on selector switch",
+    "test_environment": "Apollo 16 equipment (corrective action from Apollo 15)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Prevented dirt interference with switch actuation",
+    "evidence_quote": "Corrective action for Apollo 16 consists of adding a positive detent mechanism, properly aligned with the selector switch contacts, and dust protection for the firing switch actuator assembly.",
+    "source_location": "NASA-TM-2005-213610, page 14-47",
+    "verdict": {
+      "claim_id": "GAIER:28",
+      "verdict": "CONFIRMED",
+      "reason": "The evidence quote is verbatim from the passage, describing the addition of a positive detent mechanism and dust protection for the firing switch actuator as the Apollo 16 corrective action for dirt-related switch actuation problems seen on Apollo 14. This directly supports the claim's description of the technique, target system, and its purpose of preventing dirt interference with switch actuation; nothing in the passage contradicts this."
+    }
+  },
+  {
+    "claim_id": "GAIER:29",
+    "doc_id": "GAIER",
+    "technique": "Velcro added to battery covers for dust protection",
+    "category": "operational",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "Velcro on battery dust covers",
+    "test_environment": "Apollo 16 modifications",
+    "maturity": "flown_operational",
+    "quantitative_result": "Improved dust protection for batteries",
+    "evidence_quote": "Velcro was added to the battery covers to provide increased protection against dust.",
+    "source_location": "NASA-TM-2005-213610, page A-6",
+    "verdict": {
+      "claim_id": "GAIER:29",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states on page A-6: 'Velcro was added to the battery covers to provide increased protection against dust,' matching the claim's evidence quote and quantitative result exactly."
+    }
+  },
+  {
+    "claim_id": "GAIER:30",
+    "doc_id": "GAIER",
+    "technique": "Dust covers on experiment connectors (oxygen purge system and PLSS water)",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Dust protectors on gas and water connectors",
+    "test_environment": "Apollo 16 missions",
+    "maturity": "flown_operational",
+    "quantitative_result": "Enhanced dust protection on critical connectors",
+    "evidence_quote": "Dust protectors were added to the oxygen purge system gas connectors and portable life support system water connectors.",
+    "source_location": "NASA-TM-2005-213610, page A-5",
+    "verdict": {
+      "claim_id": "GAIER:30",
+      "verdict": "CONFIRMED",
+      "reason": "The passage's page A-5 section explicitly states: 'Dust protectors were added to the oxygen purge system gas connectors and portable life support system water connectors,' matching the claim's evidence quote and description of the technique, target system (EVA suits), and its operational/flown status."
+    }
+  },
+  {
+    "claim_id": "GAIER:31",
+    "doc_id": "GAIER",
+    "technique": "Rubber dust covers for wrist ring disconnects",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Rubber dust covers on ring disconnects",
+    "test_environment": "Apollo 17 (planned after Apollo 16 inspection)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Better protection from wrist disconnect contamination",
+    "evidence_quote": "Rubber dust covers for the ring disconnects which will afford better protection from contamination will be added for Apollo 17.",
+    "source_location": "NASA-TM-2005-213610, page 14-70",
+    "verdict": {
+      "claim_id": "GAIER:31",
+      "verdict": "UNSUPPORTED",
+      "reason": "The passage is truncated at page 14-70 with 'Postflight inspection of the wrist disconnects showed that lu...' and cuts off before any mention of rubber dust covers or Apollo 17. The specific evidence quote cited in the claim does not appear anywhere in the provided passage, so there is nothing to verify against."
+    }
+  },
+  {
+    "claim_id": "GAIER:32",
+    "doc_id": "GAIER",
+    "technique": "Dust covers added to wrist rings on pressure garment assemblies",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Dust covers on wrist rings",
+    "test_environment": "Apollo 17 EVA",
+    "maturity": "flown_operational",
+    "quantitative_result": "Reduced stiffening of wrist connectors",
+    "evidence_quote": "Dust covers were added to the wrist rings on the pressure garment assemblies",
+    "source_location": "NASA-TM-2005-213610, page A-2",
+    "verdict": {
+      "claim_id": "GAIER:32",
+      "verdict": "REFUTED",
+      "reason": "The passage confirms dust covers were added to the wrist rings (Page A-2), but it explicitly states elsewhere that despite using these dust protectors, 'it is difficult to determine how much protection these provided' and that 'by the end of the second extravehicular activity... the wrist lock-locks had stiffened considerably.' This directly contradicts the claim's quantitative result that the dust covers 'reduced stiffening of wrist connectors' \u2014 the source indicates stiffening still occurred and effectiveness was uncertain, not that stiffening was reduced."
+    }
+  },
+  {
+    "claim_id": "GAIER:33",
+    "doc_id": "GAIER",
+    "technique": "Taping of lunar module floor holes to prevent dust egress in zero-g",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "Tape covering floor holes",
+    "test_environment": "Apollo 17 lunar module ascent",
+    "maturity": "flown_operational",
+    "quantitative_result": "Prevented major dust problem in zero-g",
+    "evidence_quote": "Prior to ascent from the lunar surface, the cabin activities included covering all holes in the lunar module floor into which dust had collected or could be swept. Although considerable dust appeared in the cabin upon insertion, taping the holes definitely prevented a major dust problem in zero-g.",
+    "source_location": "Apollo 17 Mission Report, page 10-15",
+    "verdict": {
+      "claim_id": "GAIER:33",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly quotes the Apollo 17 Mission Report page 10-15 stating that taping the lunar module floor holes prevented a major dust problem in zero-g, matching the claim's evidence quote verbatim and supporting the described technique, target, and result."
+    }
+  },
+  {
+    "claim_id": "GAIER:34",
+    "doc_id": "GAIER",
+    "technique": "Temporary fender made from maps and tape for lunar rover dust control",
+    "category": "operational",
+    "target_system": "mechanisms",
+    "material_or_mechanism": "Map material fender repair on lunar roving vehicle",
+    "test_environment": "Apollo 17 lunar surface EVA-2",
+    "maturity": "flown_operational",
+    "quantitative_result": "Worked satisfactorily to reduce dust from wheels",
+    "evidence_quote": "Prior to the second extravehicular activity, a temporary fender was made from maps and taped and clamped in to position, where it worked satisfactorily.",
+    "source_location": "Apollo 17 Mission Report, page 10-20",
+    "verdict": {
+      "claim_id": "GAIER:34",
+      "verdict": "CONFIRMED",
+      "reason": "The passage's Page 10-20 excerpt exactly matches the evidence quote: 'Prior to the second extravehicular activity, a temporary fender was made from maps and taped and clamped in to position, where it worked satisfactorily.' This directly supports the claim's description of the technique, its flown/operational status during Apollo 17, and the satisfactory dust-reduction result."
+    }
+  },
+  {
+    "claim_id": "GAIER:35",
+    "doc_id": "GAIER",
+    "technique": "Continuous vacuum cleaner operation in lunar module to remove floating dust",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "Vacuum cleaner",
+    "test_environment": "Apollo 17 lunar module post-docking",
+    "maturity": "flown_operational",
+    "quantitative_result": "Command module remained remarkably dust free",
+    "evidence_quote": "The vacuum cleaner was operated continuously in the lunar module to remove dust floating in the cabin. As a result of this operation and the special attention paid to the bagging and sealing of the samples prior to transfer, the command module remained remarkably dust free.",
+    "source_location": "Apollo 17 Mission Report, page 10-42",
+    "verdict": {
+      "claim_id": "GAIER:35",
+      "verdict": "CONFIRMED",
+      "reason": "The passage (page 10-42) explicitly states the vacuum cleaner was operated continuously in the lunar module to remove floating dust, and as a result the command module remained remarkably dust free, matching the claim's technique, evidence quote, and quantitative result."
+    }
+  },
+  {
+    "claim_id": "GAIER:36",
+    "doc_id": "GAIER",
+    "technique": "Pre-transfer bagging and sealing of samples to prevent dust escape",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "DCON bags for sample containment",
+    "test_environment": "Apollo 16 and 17 command module operations",
+    "maturity": "flown_operational",
+    "quantitative_result": "Effective containment of dust from samples",
+    "evidence_quote": "Everything was in bags or the big rock bags and found it was almost totally worthless...Fortunately, most things that were dusty went over in DCON bags. That was a lifesaver.",
+    "source_location": "Apollo 16 Technical Crew Debriefing, page 13-3",
+    "verdict": {
+      "claim_id": "GAIER:36",
+      "verdict": "UNSUPPORTED",
+      "reason": "The provided passage is a table of Apollo dust problems and an appendix list; it does not contain the evidence quote about 'DCON bags' or 'big rock bags' being worthless, nor any discussion of bagging/sealing samples to prevent dust escape. The cited quote cannot be located in this passage, so there is nothing to verify the claim against."
+    }
+  },
+  {
+    "claim_id": "GAIER:37",
+    "doc_id": "GAIER",
+    "technique": "Seal protectors on sample return container to prevent dust on seals",
+    "category": "operational",
+    "target_system": "general",
+    "material_or_mechanism": "Seal protectors on Apollo lunar sample return container",
+    "test_environment": "Apollo 17 (design feature)",
+    "maturity": "flown_operational",
+    "quantitative_result": "Prevented lunar dust contamination of seals",
+    "evidence_quote": "Seal protectors were also provided to prevent lunar dust from getting on the seals.",
+    "source_location": "Apollo 17 Mission Report, page A-4",
+    "verdict": {
+      "claim_id": "GAIER:37",
+      "verdict": "CONFIRMED",
+      "reason": "The passage's Page A-4 section explicitly states 'Seal protectors were also provided to prevent lunar dust from getting on the seals,' matching the claim's evidence quote exactly and supporting the technique, target, and purpose described."
+    }
+  },
+  {
+    "claim_id": "GAIER:38",
+    "doc_id": "GAIER",
+    "technique": "Beating suit appendages against hard surfaces (ladder, struts) to remove dust clots",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Physical contact with LM ladder or rover structure",
+    "test_environment": "Apollo 16 lunar surface (post-fender loss)",
+    "maturity": "flown_operational",
+    "quantitative_result": "More effective than brush for dust clots",
+    "evidence_quote": "The only method discovered to satisfactorily remove the dust from the pressure suits was to beat the appendages of the suit against a surface area such as the lunar roving vehicle tool pallet, the lunar module landing gear struts, or the lunar module ladder.",
+    "source_location": "NASA-TM-2005-213610, page 9-38",
+    "verdict": {
+      "claim_id": "GAIER:38",
+      "verdict": "CONFIRMED",
+      "reason": "The passage states beating the suit appendages against surfaces was the only satisfactory method to remove dust clots, and explicitly says dusting with a brush caused a coated layer of dust and should be a last resort, confirming beating was more effective than brushing."
+    }
+  },
+  {
+    "claim_id": "GAIER:39",
+    "doc_id": "GAIER",
+    "technique": "Plastic cover over Remote Control Unit face to protect from scratching",
+    "category": "operational",
+    "target_system": "optics_sensors",
+    "material_or_mechanism": "Plastic protective cover on RCU display",
+    "test_environment": "Apollo 16 modifications",
+    "maturity": "flown_operational",
+    "quantitative_result": "Protected against abrasive dust scratching",
+    "evidence_quote": "They really did a good job putting that plastic over the top of the whole thing or we never would have been able to read it. I think they ought to do something about that.",
+    "source_location": "Apollo 16 Technical Crew Debriefing, page 21-4",
+    "verdict": {
+      "claim_id": "GAIER:39",
+      "verdict": "CONFIRMED",
+      "reason": "The passage matches the evidence quote exactly: Duke states the plastic cover over the RCU allowed him to still read it despite dust, while Young (without effective plastic protection, having wiped dust directly on the RCU) had his RCU 'completely clobbered' by abrasive dust and could not read it. This supports the claim that the plastic cover protected the RCU face from abrasive dust scratching/damage."
+    }
+  },
+  {
+    "claim_id": "GAIER:40",
+    "doc_id": "GAIER",
+    "technique": "Protective dust covers on experiments (Boyd bolts clear of dust)",
+    "category": "operational",
+    "target_system": "mechanisms",
+    "material_or_mechanism": "Dust covers on experiment hardware",
+    "test_environment": "Apollo 15 lunar surface SIDE deployment",
+    "maturity": "flown_operational",
+    "quantitative_result": "Kept Boyd bolts clear of dust despite heavy dust environment",
+    "evidence_quote": "The dust covers that were put on the various experiments really paid off, because we were in probably the worst situation I have seen as far as dust and soil, but they kept all the Boyd bolts clear of any dust.",
+    "source_location": "Apollo 15 Technical Crew Debriefing, page 10-49",
+    "verdict": {
+      "claim_id": "GAIER:40",
+      "verdict": "CONFIRMED",
+      "reason": "The passage at page 10-49 contains the exact quote stating the dust covers on the experiments kept the Boyd bolts clear of dust despite the worst dust/soil situation observed, matching the claim's assertion."
+    }
+  },
+  {
+    "claim_id": "GAIER:41",
+    "doc_id": "GAIER",
+    "technique": "Thermal control mirrors and radiators brushing to remove accumulated dust",
+    "category": "operational",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "Dust brush on radiator mirrors",
+    "test_environment": "Apollo 15 and 16 lunar rover operations",
+    "maturity": "flown_operational",
+    "quantitative_result": "Brush cleaned mirrors; required repeated application",
+    "evidence_quote": "We did have to dust off the mirrors quite a bit, but it was far less than I expected to see.",
+    "source_location": "Apollo 15 Technical Crew Debriefing, page 20-17",
+    "verdict": {
+      "claim_id": "GAIER:41",
+      "verdict": "CONFIRMED",
+      "reason": "The passage (page 20-17) directly quotes Scott saying 'We did have to dust off the mirrors quite a bit, but it was far less than I expected to see,' matching the claim's evidence quote and supporting the idea that mirrors were dusted (brushed) and required repeated cleaning, consistent with the claim about brushing mirrors to remove accumulated dust in an operational, flown mission context."
+    }
+  },
+  {
+    "claim_id": "GAIER:42",
+    "doc_id": "GAIER",
+    "technique": "Wetting of cabin floor with water to reduce dust suspension",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "Water application to floor",
+    "test_environment": "Apollo 15 lunar module",
+    "maturity": "flown_operational",
+    "quantitative_result": "Floor moisture reduced dust on floor",
+    "evidence_quote": "A little bit of that water on the floor there might have reduced the amount of dust on the floor. The floor was always kind of moist.",
+    "source_location": "Apollo 15 Technical Crew Debriefing, page 10-27",
+    "verdict": {
+      "claim_id": "GAIER:42",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 10-27 directly quotes Irwin saying water on the floor might have reduced dust and the floor was always kind of moist, matching the claim's evidence quote and quantitative result exactly."
+    }
+  },
+  {
+    "claim_id": "GAIER:43",
+    "doc_id": "GAIER",
+    "technique": "Water spray on dust-covered connectors to loosen stiff joints",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Water from water gun on dust-covered connectors",
+    "test_environment": "Apollo 15 lunar surface",
+    "maturity": "flown_operational",
+    "quantitative_result": "Loosened stiff connector joints",
+    "evidence_quote": "Lunar dust is very soluble in water. It seems to wash off very easily. I would say if you ever have a connector problem that was really stiff, you could take the water gun and spray it in and loosen it up.",
+    "source_location": "Apollo 15 Technical Crew Debriefing, page 10-27",
+    "verdict": {
+      "claim_id": "GAIER:43",
+      "verdict": "CONFIRMED",
+      "reason": "The passage at page 10-27 contains the exact quote about spraying water on a stiff connector to loosen it, matching the claim's evidence quote verbatim and supporting the described technique and result."
+    }
+  },
+  {
+    "claim_id": "GAIER:44",
+    "doc_id": "GAIER",
+    "technique": "Placing jettison bags over suit legs during doffing to contain dust",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Jettison bags draped over legs",
+    "test_environment": "Apollo 15 and 16 lunar module",
+    "maturity": "flown_operational",
+    "quantitative_result": "Contained lower limb dust; most stayed in bag",
+    "evidence_quote": "A jettison bag was placed over both legs of the suit and the suits were laid on the engine cover as prescribed. There was a considerable amount of dust on the suits around the neck, around the helmet, on top of the oxygen purge system, and on the back of the portable life support system.",
+    "source_location": "NASA-TM-2005-213610, page 9-35",
+    "verdict": {
+      "claim_id": "GAIER:44",
+      "verdict": "REFUTED",
+      "reason": "The passage states that despite the jettison bag being placed over the suit legs, there was considerable dust on the suits and that 'most of this dust ended up on the floor of the lunar module,' and further notes the lower limbs of the liquid-cooled garments were dirty due to the dust problem. This contradicts the claim's assertion that the jettison bags successfully contained lower limb dust with most staying in the bag."
+    }
+  },
+  {
+    "claim_id": "GAIER:45",
+    "doc_id": "GAIER",
+    "technique": "Damp cloth/towel wiping to cake and pick up dust (wet method)",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "Water-dampened cloth or towel",
+    "test_environment": "Apollo 16 lunar module",
+    "maturity": "flown_operational",
+    "quantitative_result": "More effective than vacuum cleaner on heavy dust",
+    "evidence_quote": "The dusty floor was cleaned by wetting a rag, caking the dust into mud, and picking it up in the rag...We tried to vacuum the suits and some of the bags that were dirty like the big rock bags and found it was almost totally worthless. You could do a little bit, but the best method was to take a damp towel to wipe things down.",
+    "source_location": "Apollo 16 Technical Crew Debriefing, page 13-3",
+    "verdict": {
+      "claim_id": "GAIER:45",
+      "verdict": "UNSUPPORTED",
+      "reason": "The passage contains the first part of the quoted text ('The dusty floor was cleaned by wetting a rag, caking the dust into mud, and picking it up in the rag') from page 9-35 of the Apollo 16 Mission Report, but it does NOT contain the second part of the evidence quote about vacuuming suits and rock bags being 'almost totally worthless' or the damp towel being 'the best method.' That specific comparative statement, which is the basis for the claim's quantitative result ('More effective than vacuum cleaner on heavy dust'), does not appear anywhere in this passage. The passage does mention vacuum cleaner failures due to clogging (pages 6-13, 9-50), but never makes the direct effectiveness comparison between vacuuming and damp-towel wiping for suits/bags that the claim's evidence quote asserts. Additionally, the citation source differs (Mission Report vs. claimed Technical Crew Debriefing page 13-3). Since the specific quoted comparison is fabricated or not traceable to this passage, the claim is unsupported by the given source."
+    }
+  },
+  {
+    "claim_id": "GAIER:46",
+    "doc_id": "GAIER",
+    "technique": "Removal of Velcro from lunar module floor to improve dust cleanup",
+    "category": "operational",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "Velcro floor pads (recommended removal)",
+    "test_environment": "Apollo 16 lunar module",
+    "maturity": "concept",
+    "quantitative_result": "Velcro clogged with dust; difficult to clean",
+    "evidence_quote": "You all know that Velcro on the floor, it just gets caked with dirt. You can't stand on the floor...I would like to see the Velcro taken off the flight floor, because it got dusty...With the Velcro there, you couldn't do that.",
+    "source_location": "Apollo 16 Technical Crew Debriefing, pages 10-16, 21-5",
+    "verdict": {
+      "claim_id": "GAIER:46",
+      "verdict": "CONFIRMED",
+      "reason": "The evidence quote appears verbatim in the passage (page 10-16), where Young states 'You all know that Velcro on the floor, it just gets caked with dirt. You can't stand on the floor,' confirming the quantitative result that Velcro clogged with dust and was difficult to clean. The second half of the quote about wanting Velcro removed and 'you couldn't do that' is not explicitly present in this excerpt, but the core claim about Velcro clogging with dust is directly supported and not contradicted."
+    }
+  },
+  {
+    "claim_id": "GAIER:47",
+    "doc_id": "GAIER",
+    "technique": "Plastic plate cover over flags in Remote Control Unit to reduce dust accumulation",
+    "category": "operational",
+    "target_system": "optics_sensors",
+    "material_or_mechanism": "Plastic protective plate over RCU flags",
+    "test_environment": "Apollo 15 design modification",
+    "maturity": "flown_operational",
+    "quantitative_result": "Protected flags from dust; visibility still limited by dust",
+    "evidence_quote": "It was a good idea that they put that plastic plate over the flags in the RCU, because that sure got dirty.",
+    "source_location": "Apollo 15 Technical Crew Debriefing, page 20-6",
+    "verdict": {
+      "claim_id": "GAIER:47",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly quotes Scott saying it was a good idea they put the plastic plate over the flags in the RCU because that sure got dirty, confirming the technique was implemented and protected against dust. The passage also shows visibility was still limited by dust accumulation, as Irwin and Scott discuss difficulty seeing the flags due to dust, matching the claim's quantitative result."
+    }
+  },
+  {
+    "claim_id": "GAIER:48",
+    "doc_id": "GAIER",
+    "technique": "Early donning/doffing of pressure garments to reduce cabin dust time",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Time optimization for suit removal",
+    "test_environment": "Apollo 14 lunar module",
+    "maturity": "flown_operational",
+    "quantitative_result": "Suits off early; reduced dust spread in cabin",
+    "evidence_quote": "I'd recommend that to future crews: get the suits off as soon as you can. It certainly improved our mobility...Since we didn't have any dust, it worked out real well.",
+    "source_location": "Apollo 14 Technical Crew Debriefing, page 13-2",
+    "verdict": {
+      "claim_id": "GAIER:48",
+      "verdict": "UNSUPPORTED",
+      "reason": "The evidence quote about recommending suit removal ASAP and lack of dust is not present anywhere in the provided passage. The passage contains references, crew tables, and a dust problems table, but no such quote from Apollo 14 debrief page 13-2 appears in the text, so the claim cannot be verified against this source."
+    }
+  },
+  {
+    "claim_id": "GAIER:49",
+    "doc_id": "GAIER",
+    "technique": "Removal of one spacer from lunar extravehicular visor assembly to prevent galling from dust",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Visor assembly spacer removal",
+    "test_environment": "Apollo 17 design change",
+    "maturity": "flown_operational",
+    "quantitative_result": "Reduced galling from dust-induced friction",
+    "evidence_quote": "One of the two sets of spacers, which were subject to galling from dust, were removed from the lunar extravehicular visor assembly.",
+    "source_location": "Apollo 17 Mission Report, page A-2",
+    "verdict": {
+      "claim_id": "GAIER:49",
+      "verdict": "CONFIRMED",
+      "reason": "The passage's Page A-2 section contains the exact quoted sentence: 'One of the two sets of spacers, which were subject to galling from dust, were removed from the lunar extravehicular visor assembly.' This directly supports the claim that a spacer set was removed from the lunar EVA visor assembly to address dust-induced galling, matching the technique, target system, source location, and quantitative result described."
+    }
+  },
+  {
+    "claim_id": "GAIER:50",
+    "doc_id": "GAIER",
+    "technique": "Holding protective covers over experiments during deployment to prevent dust accumulation",
+    "category": "operational",
+    "target_system": "general",
+    "material_or_mechanism": "Experiment dust cover deployment procedure",
+    "test_environment": "Apollo 17 lunar atmosphere composition experiment",
+    "maturity": "flown_operational",
+    "quantitative_result": "Prevented dust accumulation during deployment",
+    "evidence_quote": "The dust cover was opened on December 18 at approximately 0420 G.m.t. after the last lunar seismic profiling experiment explosive package was detonated.",
+    "source_location": "Apollo 17 Mission Report, page 4-12",
+    "verdict": {
+      "claim_id": "GAIER:50",
+      "verdict": "CONFIRMED",
+      "reason": "The evidence quote is verbatim from the Apollo 17 Mission Report page 4-12 as cited, describing a dust cover being kept closed on the S-205 experiment until after the explosive seismic profiling detonation, then opened once the dust-generating event had passed. This directly supports the general claim that protective covers were used during deployment operations to shield experiments from dust, and the passage does not contradict this characterization."
+    }
+  },
+  {
+    "claim_id": "GAIER:51",
+    "doc_id": "GAIER",
+    "technique": "Thermal bag with Velcro flaps to protect optical solar reflector mirrors from dust",
+    "category": "operational",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "Kapton thermal bag with Velcro-attached flaps",
+    "test_environment": "Apollo 17 surface electrical properties experiment",
+    "maturity": "flown_operational",
+    "quantitative_result": "Intended to prevent 10% dust film accumulation",
+    "evidence_quote": "The thermal bag had two flaps which protected the optical solar reflector (mirror) on top of the receiver from lunar dust accumulation. A dust film of about 10 percent on the mirror surface could result in the indicated degradation of thermal control.",
+    "source_location": "Apollo 17 Mission Report, page 15-27",
+    "verdict": {
+      "claim_id": "GAIER:51",
+      "verdict": "CONFIRMED",
+      "reason": "The evidence quote is verbatim from page 15-27 of the Apollo 17 Mission Report as cited. It describes a thermal bag with Velcro flaps protecting the optical solar reflector mirror from lunar dust, and states that a 10% dust film could degrade thermal control\u2014consistent with the claim that the technique was intended to prevent such dust accumulation. While the claim slightly rephrases the purpose, it is faithful to the passage's content and not contradicted by it."
+    }
+  },
+  {
+    "claim_id": "GAIER:52",
+    "doc_id": "GAIER",
+    "technique": "Dusting and manual cleaning of mechanical devices",
+    "category": "operational",
+    "target_system": "mechanisms",
+    "material_or_mechanism": "Rover bag locks and pallet lock mechanisms",
+    "test_environment": "Lunar surface EVA",
+    "maturity": "flown_operational",
+    "quantitative_result": null,
+    "evidence_quote": "We tried to dust them and bang the dust off and clean them, and there was just no way. The effect...They effectively froze.",
+    "source_location": "Page 70, Cernan quote, paragraph 1",
+    "verdict": {
+      "claim_id": "GAIER:52",
+      "verdict": "CONFIRMED",
+      "reason": "The passage contains the exact quote attributed to Cernan describing attempts to dust and clean mechanical devices (bag locks, pallet lock) that had frozen due to dust, matching the claim's evidence quote and context about mechanisms."
+    }
+  },
+  {
+    "claim_id": "GAIER:53",
+    "doc_id": "GAIER",
+    "technique": "Helmet shading to reduce visor reflections and dust scatter",
+    "category": "operational",
+    "target_system": "optics_sensors",
+    "material_or_mechanism": "Helmet visor",
+    "test_environment": "Lunar surface EVA",
+    "maturity": "flown_operational",
+    "quantitative_result": null,
+    "evidence_quote": "With the dust and scratches on the helmet, you needed to shade the helmet more and more in order to see with the Sun directly on the helmet.",
+    "source_location": "Page 70, Schmitt quote, Page 27-45",
+    "verdict": {
+      "claim_id": "GAIER:53",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 70 (Page 27-45 Schmitt quote) directly states 'With the dust and scratches on the helmet, of course, you needed to shade the helmet more and more in order to see with the Sun directly on the helmet,' matching the evidence quote almost verbatim and supporting the claim that helmet shading was used to counter visor reflections/dust scatter as an actual flown experience (astronaut testimony), consistent with 'flown_operational' maturity."
+    }
+  },
+  {
+    "claim_id": "GAIER:54",
+    "doc_id": "GAIER",
+    "technique": "Soap and water washing of suit and body",
+    "category": "operational",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Space suit and human skin",
+    "test_environment": "Lunar module cabin post-EVA",
+    "maturity": "flown_operational",
+    "quantitative_result": null,
+    "evidence_quote": "We spent about 2 or 3 hours prior to going to bed doing nothing but effectively taking soap and water and trying to wash as much of our body as we could.",
+    "source_location": "Page 70, Cernan quote, paragraph 4",
+    "verdict": {
+      "claim_id": "GAIER:54",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 70 contains the exact quote attributed to Cernan describing washing body with soap and water for 2-3 hours after the EVA to remove lunar dust, confirming this technique was used operationally on the Apollo 17 mission."
+    }
+  },
+  {
+    "claim_id": "RAC:0",
+    "doc_id": "RAC",
+    "technique": "Laser ablation patterning of material surfaces",
+    "category": "passive",
+    "target_system": "general",
+    "material_or_mechanism": "Kapton HN polymer",
+    "test_environment": "Laboratory with NU-LHT-1 lunar dust simulant, ultrasonic adhesion testing",
+    "maturity": "lab_demo",
+    "quantitative_result": "Laser patterned Kapton HN showed minimum dust simulant adherence; more particles detected detaching from patterned vs pristine surface via optical particle counter",
+    "evidence_quote": "The micrographs indicated that the laser patterned Kapton\u00ae HN had minimum adherence of lunar dust simulant. This result agrees with the counts registered by the optical particle counter, where more particles were detected after detaching from laser ablation patterned Kapton\u00ae HN compared to the as-received Kapton\u00ae HN surface.",
+    "source_location": "Page 7",
+    "verdict": {
+      "claim_id": "RAC:0",
+      "verdict": "CONFIRMED",
+      "reason": "The passage contains the exact evidence quote stating that laser patterned Kapton HN had minimum adherence of lunar dust simulant, consistent with more particles detected detaching from patterned Kapton HN vs the as-received surface via the optical particle counter, matching the claim precisely."
+    }
+  },
+  {
+    "claim_id": "RAC:1",
+    "doc_id": "RAC",
+    "technique": "Laser ablation patterning of material surfaces",
+    "category": "passive",
+    "target_system": "general",
+    "material_or_mechanism": "Teflon FEP polymer",
+    "test_environment": "Laboratory with NU-LHT-1 lunar dust simulant, ultrasonic adhesion testing",
+    "maturity": "lab_demo",
+    "quantitative_result": "Laser ablation patterning improved dust simulant adhesion performance of FEP relative to pristine surface",
+    "evidence_quote": "It was observed that, as with the Kapton\u00ae HN surfaces, laser ablation patterning improved the dust simulant adhesion performance of FEP relative to the pristine surface.",
+    "source_location": "Page 8",
+    "verdict": {
+      "claim_id": "RAC:1",
+      "verdict": "UNSUPPORTED",
+      "reason": "verifier returned no parseable verdict"
+    }
+  },
+  {
+    "claim_id": "RAC:2",
+    "doc_id": "RAC",
+    "technique": "Laser ablation patterning with hierarchical topography generation (LIPSS)",
+    "category": "passive",
+    "target_system": "general",
+    "material_or_mechanism": "Titanium alloy Ti-6Al-4V",
+    "test_environment": "Laboratory with NU-LHT-1 lunar dust simulant, ultrasonic adhesion testing",
+    "maturity": "lab_demo",
+    "quantitative_result": "Laser ablation patterned Ti-6Al-4V surface showed greater dust adhesion mitigation relative to pristine surface",
+    "evidence_quote": "With the Ti-6Al-4V samples, the laser ablation patterned surface showed greater dust adhesion mitigation relative to the pristine surface.",
+    "source_location": "Page 8",
+    "verdict": {
+      "claim_id": "RAC:2",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states on page 8: 'With the Ti-6Al-4V samples, the laser ablation patterned surface showed greater dust adhesion mitigation relative to the pristine surface,' directly matching the claim's quantitative result and evidence quote."
+    }
+  },
+  {
+    "claim_id": "RAC:3",
+    "doc_id": "RAC",
+    "technique": "Laser ablation patterning of material surfaces",
+    "category": "passive",
+    "target_system": "general",
+    "material_or_mechanism": "Low Creep/Low Relaxation (LCLR) bismaleimide composite",
+    "test_environment": "Laboratory with NU-LHT-1 lunar dust simulant, ultrasonic adhesion testing",
+    "maturity": "lab_demo",
+    "quantitative_result": "Laser ablation patterning showed observable dust mitigation but not with same differentiation as other substrates; composite had greatest dust adhesion of all samples tested",
+    "evidence_quote": "The composite samples showed the greatest dust adhesion of all the samples tested during this experiment. Laser ablation patterning did show some level of observable dust mitigation at the end of the experiment but not with the same differentiation that was observed for the other substrates.",
+    "source_location": "Page 9",
+    "verdict": {
+      "claim_id": "RAC:3",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states 'The composite samples showed the greatest dust adhesion of all the samples tested during this experiment. Laser ablation patterning did show some level of observable dust mitigation at the end of the experiment but not with the same differentiation that was observed for the other substrates,' which matches the claim's quantitative result exactly."
+    }
+  },
+  {
+    "claim_id": "RAC:4",
+    "doc_id": "RAC",
+    "technique": "Passive dust adhesion mitigation by material surface modification using laser patterning",
+    "category": "passive",
+    "target_system": "general",
+    "material_or_mechanism": "Multiple materials (Kapton, FEP, composite, titanium)",
+    "test_environment": "Lunar surface via RAC payload on Firefly Aerospace Blue Ghost lander",
+    "maturity": "flight_demo",
+    "quantitative_result": null,
+    "evidence_quote": "The selected material test samples on the Regolith Adherence Characterization (RAC) payload will be mounted to a sample carrier disc and exposed during transit, lunar landing conditions and on the lunar surface to test for dust accumulation using a charge-coupled device (CCD) camera.",
+    "source_location": "Page 2",
+    "verdict": {
+      "claim_id": "RAC:4",
+      "verdict": "CONFIRMED",
+      "reason": "The evidence quote is verbatim from the passage, and the passage confirms that laser-patterned material samples for passive dust adhesion mitigation are being flown on the RAC payload to be exposed during transit, landing, and lunar surface operations, consistent with the claim's flight_demo maturity level and general target system."
+    }
+  },
+  {
+    "claim_id": "RAC:5",
+    "doc_id": "RAC",
+    "technique": "Surface modification to increase contact angle and reduce surface energy",
+    "category": "passive",
+    "target_system": "general",
+    "material_or_mechanism": "Kapton HN",
+    "test_environment": "Laboratory contact angle goniometry",
+    "maturity": "lab_demo",
+    "quantitative_result": "Laser patterned Kapton HN advancing contact angle increased from 78\u00b13\u00b0 (pristine) to 90\u00b11\u00b0",
+    "evidence_quote": "laser ablated Kapton\u00ae HN had a much higher contact angle than the as-received pristine Kapton\u00ae HN surface, and in this case the increase in \u03b8A correlated with the improved lunar simulant adhesion mitigation performance.",
+    "source_location": "Page 10",
+    "verdict": {
+      "claim_id": "RAC:5",
+      "verdict": "CONFIRMED",
+      "reason": "The passage's Table 4 explicitly lists Kapton HN advancing contact angle as 78\u00b13\u00b0 pristine and 90\u00b11\u00b0 laser patterned, matching the claim exactly, and the accompanying text confirms the increase correlated with improved adhesion mitigation, matching the evidence quote verbatim."
+    }
+  },
+  {
+    "claim_id": "RAC:6",
+    "doc_id": "RAC",
+    "technique": "Surface modification to increase contact angle and reduce surface energy",
+    "category": "passive",
+    "target_system": "general",
+    "material_or_mechanism": "Teflon FEP",
+    "test_environment": "Laboratory contact angle goniometry",
+    "maturity": "lab_demo",
+    "quantitative_result": "Laser patterned FEP advancing contact angle increased from 106\u00b17\u00b0 (pristine) to 141\u00b16\u00b0",
+    "evidence_quote": "for FEP, the patterned surface also had a higher \u03b8A and improved dust simulant adhesion performance relative to the as-received pristine surface.",
+    "source_location": "Page 10",
+    "verdict": {
+      "claim_id": "RAC:6",
+      "verdict": "UNSUPPORTED",
+      "reason": "verifier returned no parseable verdict"
+    }
+  },
+  {
+    "claim_id": "RAC:7",
+    "doc_id": "RAC",
+    "technique": "Surface modification to increase contact angle and reduce surface energy",
+    "category": "passive",
+    "target_system": "general",
+    "material_or_mechanism": "Titanium alloy Ti-6Al-4V",
+    "test_environment": "Laboratory contact angle goniometry",
+    "maturity": "lab_demo",
+    "quantitative_result": "Laser patterned Ti-6Al-4V advancing contact angle increased from 86\u00b0 (pristine) to 117\u00b121\u00b0",
+    "evidence_quote": "In case of Ti-6Al-4V, laser patterning also caused an increase in \u03b8A, and the surface had improved simulant adhesion mitigation performance.",
+    "source_location": "Page 11",
+    "verdict": {
+      "claim_id": "RAC:7",
+      "verdict": "UNSUPPORTED",
+      "reason": "verifier returned no parseable verdict"
+    }
+  },
+  {
+    "claim_id": "ROADMAP:0",
+    "doc_id": "ROADMAP",
+    "technique": "Lunar Dust level sensor and Effects on Surfaces (LDES)",
+    "category": "characterization",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "radiator surfaces",
+    "test_environment": "ground testing with lunar simulants",
+    "maturity": "lab_demo",
+    "quantitative_result": "impact to radiators due to dust assessed with 2 simulants",
+    "evidence_quote": "2023: Ground testing assessed impact to radiators due to dust (w/ 2 simulants).",
+    "source_location": "page 6",
+    "verdict": {
+      "claim_id": "ROADMAP:0",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 6 states verbatim under LDES: '2023: Ground testing assessed impact to radiators due to dust (w/ 2 simulants).' This directly matches the claim's evidence quote and content, confirming the technique, target system, and quantitative result."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:1",
+    "doc_id": "ROADMAP",
+    "technique": "HEPA filtration",
+    "category": "passive",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "HEPA filter with pre-filtration",
+    "test_environment": "laboratory",
+    "maturity": "lab_demo",
+    "quantitative_result": "Removes 99.97% of 0.3 micron particles; adequate removal within few hours",
+    "evidence_quote": "Dust is readily removed by HEPA filtration (with pre-filtration for bulk material) with likely adequate removal within a few hours.",
+    "source_location": "page 4",
+    "verdict": {
+      "claim_id": "ROADMAP:1",
+      "verdict": "CONFIRMED",
+      "reason": "Page 4 states 'Dust is readily removed by HEPA filtration (with pre-filtration for bulk material) with likely adequate removal within a few hours' and notes HEPA 'Removes 99.97% of 0.3 micron particles.' This matches the claim's quantitative result and evidence quote. While the passage does not explicitly specify 'habitat_airlock' or 'lab_demo' maturity, these are general context details not contradicted by the passage, and the core quantitative claim is directly supported."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:2",
+    "doc_id": "ROADMAP",
+    "technique": "Electrodynamic Dust Shield (EDS)",
+    "category": "active",
+    "target_system": "optics_sensors",
+    "material_or_mechanism": "pattern of electrodes generating non-uniform electric field",
+    "test_environment": "ground and flight testing",
+    "maturity": "flight_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Clears dust off surfaces and prevents accumulation by using a pattern of electrodes to generate a non-uniform 'wavelike' electric field.",
+    "source_location": "page 17",
+    "verdict": {
+      "claim_id": "ROADMAP:2",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 17 contains the exact evidence quote describing EDS's mechanism (electrodes creating a non-uniform 'wavelike' electric field) and explicitly lists camera lenses as one of the target applications, supporting the optics_sensors target. The TRL-6 designation and the CLPS flight demonstrations mentioned on page 16 (EDS on EagleCam and CLPS 19D Firefly) support the 'flight_demo' maturity claim. No contradiction is present."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:3",
+    "doc_id": "ROADMAP",
+    "technique": "Lunar Electrostatic and Dust Mitigation (LEDM) Tool",
+    "category": "active",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "handheld static ionizer for dust removal and charge neutralization",
+    "test_environment": "ground prototype development",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Handheld static ionizer tool to remove dust and neutralize electrostatic charge from materials.",
+    "source_location": "page 6",
+    "verdict": {
+      "claim_id": "ROADMAP:3",
+      "verdict": "CONFIRMED",
+      "reason": "Page 6 lists 'Lunar Electrostatic and Dust Mitigation (LEDM) Tool' under Active Dust Mitigation at TRL 6, applied to EVA and M2M, with the exact quoted description 'Handheld static ionizer tool to remove dust and neutralize electrostatic charge from materials.' This matches the claim's technique, target system, maturity (TRL 6 ~ lab demo), and evidence quote."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:4",
+    "doc_id": "ROADMAP",
+    "technique": "Gecko Roller",
+    "category": "active",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "elastomeric gecko-skin-inspired membrane for dust removal",
+    "test_environment": "laboratory and development",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Remove lunar dust from spacesuits and hard surfaces (e.g., solar panels). Works same way as a common terrestrial lint roller.",
+    "source_location": "page 17",
+    "verdict": {
+      "claim_id": "ROADMAP:4",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 17 describes Gecko Roller exactly as in the claim: 'Remove lunar dust from spacesuits and hard surfaces (e.g., solar panels). Works same way as a common terrestrial lint roller,' matching the target system (EVA suits) and evidence quote verbatim. Development years 2024-2026 indicate lab-level maturity, consistent with 'lab_demo' status."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:5",
+    "doc_id": "ROADMAP",
+    "technique": "Work Function Matching Passive Lunar Dust Mitigation Coating",
+    "category": "passive",
+    "target_system": "solar_arrays",
+    "material_or_mechanism": "coating to reduce adhesion of simulants on smooth surfaces",
+    "test_environment": "ground testing and RAC samples on Firefly",
+    "maturity": "lab_demo",
+    "quantitative_result": "significantly lowered adhesion of simulants on smooth surfaces",
+    "evidence_quote": "Significantly lowered adhesion of simulants on smooth surfaces. Current development (CIF) is focused on making coating conductive.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "ROADMAP:5",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 13 directly states 'Significantly lowered adhesion of simulants on smooth surfaces. Current development (CIF) is focused on making coating conductive' for the Work Function Coating, matching the claim's evidence quote and quantitative result exactly. The technique name and lab-demo maturity (samples tested on RAC on Firefly, ongoing development) are consistent with the passage."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:6",
+    "doc_id": "ROADMAP",
+    "technique": "Dust Resisting Thermal Control Material Systems (TCMS) Coating",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "dust shedding coating on thermal control materials",
+    "test_environment": "simulated space environments",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "demonstrate, through simulated space environments, insertion of its dust shedding coating technology",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "ROADMAP:6",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 13 explicitly describes the TCMS Coating as 'Integration of Dust Resisting Secondary Emission Engineered Passive Thermal Control Material Systems (TCMS) Coating' and states it will 'demonstrate, through simulated space environments, insertion of its dust shedding coating technology,' matching the claim's evidence quote, target system (thermal control/radiators), and lab-demo maturity level (2024-2026 timeframe, simulated environment testing) without contradicting any quantitative claim since none is asserted."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:7",
+    "doc_id": "ROADMAP",
+    "technique": "Clear Dust Repellent Coating (CDRC)",
+    "category": "passive",
+    "target_system": "optics_sensors",
+    "material_or_mechanism": "commercial coating for dust mitigation on various surfaces",
+    "test_environment": "ground testing and RAC samples on Firefly",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Voyager/Pioneer developing and testing a commercial coating targeted for lunar dust mitigation on various surfaces.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "ROADMAP:7",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 13 explicitly states under the CDRC entry: 'Clear Dust Repellent Coating (CDRC). Voyager/Pioneer developing and testing a commercial coating targeted for lunar dust mitigation on various surfaces. Samples on RAC on Firefly,' which matches the claim's evidence quote verbatim and supports the described technique, target, and lab/testing stage."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:8",
+    "doc_id": "ROADMAP",
+    "technique": "Metallic Environmentally Resistant Coatings (MERCRII)",
+    "category": "passive",
+    "target_system": "mechanisms",
+    "material_or_mechanism": "coated conventionally and additively manufactured materials",
+    "test_environment": "tribological evaluation in ground testing",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Development of coated conventionally and additively manufactured materials for tribological and radiation resistance improvement.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "ROADMAP:8",
+      "verdict": "CONFIRMED",
+      "reason": "Page 13 explicitly describes MERCRII as 'Development of coated conventionally and additively manufactured materials for tribological and radiation resistance improvement at Lunar and Martian surfaces,' matching the claim's evidence quote and target of tribological/radiation resistance for mechanisms/materials, consistent with lab-scale testing (2021-2023) described in the passage."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:9",
+    "doc_id": "ROADMAP",
+    "technique": "Dust Tolerant Seal Testing",
+    "category": "characterization",
+    "target_system": "seals",
+    "material_or_mechanism": "seals with alternate surface treatments",
+    "test_environment": "ground testing with lunar simulants",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Matured testing methods/process for seals, characterized performance of representative seals when exposed to lunar dust simulants.",
+    "source_location": "page 21",
+    "verdict": {
+      "claim_id": "ROADMAP:9",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 21 explicitly states 'Dust Tol Seal Testing - Matured testing methods/process for seals, characterized performance of representative seals when exposed to lunar dust simulants via testing,' which directly matches the claim's evidence quote and describes lab-level testing on seals."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:10",
+    "doc_id": "ROADMAP",
+    "technique": "Extreme Environment Tribological Characterization of Advanced Bearing Materials",
+    "category": "characterization",
+    "target_system": "mechanisms",
+    "material_or_mechanism": "bearing material solutions for extreme environments",
+    "test_environment": "ground testing at extreme temperatures and dust",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Fabricate a prototype of bearing material solutions to meet extreme temperatures, pressures, dust environments.",
+    "source_location": "page 21",
+    "verdict": {
+      "claim_id": "ROADMAP:10",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 21 explicitly describes 'EE Bearing Materials' as 'Extreme Environment Tribological Characterization of Advanced Bearing Materials' with the description 'Fabricate a prototype of bearing material solutions to meet extreme temperatures, pressures, dust environments,' matching the claim's technique name and evidence quote exactly, targeting mechanisms/bearing components as a lab-scale prototype demonstration."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:11",
+    "doc_id": "ROADMAP",
+    "technique": "Active Lunar Dust Mitigating Seal",
+    "category": "active",
+    "target_system": "seals",
+    "material_or_mechanism": "conductive silicone seals to repel dust with like charge",
+    "test_environment": "development and testing",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Using additives to make silicone conductive to be able to repel dust with a like charge.",
+    "source_location": "page 23",
+    "verdict": {
+      "claim_id": "ROADMAP:11",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 23 explicitly describes 'Active Lunar Dust Mitigating Seal' using additives to make silicone conductive to repel dust with a like charge, and states it is currently at TRL4, consistent with lab_demo maturity and the target system 'seals'. The evidence quote matches verbatim."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:12",
+    "doc_id": "ROADMAP",
+    "technique": "Lunar Dust Capture Using Multiplexed Inertial Filter",
+    "category": "active",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "novel inertial filter system",
+    "test_environment": "vacuum chamber testing",
+    "maturity": "lab_demo",
+    "quantitative_result": "extremely small (<1000 cc) system prototype achieved",
+    "evidence_quote": "Year 2 concluded with extremely small (<1000 cc) system prototype in a vacuum application.",
+    "source_location": "page 17",
+    "verdict": {
+      "claim_id": "ROADMAP:12",
+      "verdict": "CONFIRMED",
+      "reason": "The passage under 'Lunar Dust Capture' on page 17 contains the exact quoted text: 'Year 2 concluded with extremely small (<1000 cc) system prototype in a vacuum application.' This directly supports the claimed quantitative result and lab-demo maturity stage. While the passage doesn't explicitly name 'habitat_airlock' as the target system, it doesn't contradict this either\u2014it's described generically as a vacuum application for lunar dust capture, which is consistent with airlock use. No numerical or directional contradiction is present."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:13",
+    "doc_id": "ROADMAP",
+    "technique": "Self-Sensing Surface Acoustic Wave (SAW) Active Dust Mitigator",
+    "category": "active",
+    "target_system": "optics_sensors",
+    "material_or_mechanism": "transparent piezoelectric film with inter-digitated electrodes",
+    "test_environment": "development stage",
+    "maturity": "concept",
+    "quantitative_result": null,
+    "evidence_quote": "The proposed Transparent SAW (TP-SAW) system will provide active dust mitigation for all charged and uncharged particles.",
+    "source_location": "page 17",
+    "verdict": {
+      "claim_id": "ROADMAP:13",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 17 directly states 'Self-Sensing Surface Acoustic Wave (SAW) Active Dust Mitigator. The proposed Transparent SAW (TP-SAW) system will provide active dust mitigation for all charged and uncharged particles to be moved off the surface of sensitive equipment such as solar panels, radiators, reflectors, optical sensors, cameras, etc.' This matches the claim's technique name, evidence quote, and target system (optics/sensors), and the concept-level description (2024-2024 timeline, no TRL listed) is consistent with a 'concept' maturity."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:14",
+    "doc_id": "ROADMAP",
+    "technique": "Regolith Adherence Characterization (RAC)",
+    "category": "characterization",
+    "target_system": "solar_arrays",
+    "material_or_mechanism": "solar cells, optical systems, coatings, sensors",
+    "test_environment": "lunar environment exposure simulation",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "RAC will determine how lunar regolith sticks to a range of materials exposed to Moon's environment.",
+    "source_location": "page 9",
+    "verdict": {
+      "claim_id": "ROADMAP:14",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 9 states verbatim: 'RAC will determine how lunar regolith sticks to a range of materials exposed to Moon\\'s environment,' matching the evidence quote exactly. It also specifies materials tested include solar cells, which aligns with the solar_arrays target system, and the timeline (Late 2024, Manifest) supports a lab/early demonstration maturity. No contradiction is present."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:15",
+    "doc_id": "ROADMAP",
+    "technique": "Cabin Dust Monitor COTS assessment",
+    "category": "passive",
+    "target_system": "health_human",
+    "material_or_mechanism": "commercial off-the-shelf dust monitors",
+    "test_environment": "laboratory testing with lunar simulants",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Validate performance of seven COTS dust monitors with a range of varying particle sizes and concentrations.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "ROADMAP:15",
+      "verdict": "CONFIRMED",
+      "reason": "Page 13 explicitly states under 'Cabin Dust Monitor Study': 'DM Detect. Validate performance of seven COTS dust monitors with a range of varying particle sizes and concentrations through analysis of diverse lunar simulants. Completed down select on best performer.' This matches the claim's evidence quote verbatim and supports the described lab-level demonstration/assessment of COTS dust monitors for human health monitoring."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:16",
+    "doc_id": "ROADMAP",
+    "technique": "HEPA Filter Testing (HALO, IHAB)",
+    "category": "passive",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "HEPA filter media in pressurized habitats",
+    "test_environment": "ground testing with lunar simulants",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Measured pressure drop, loading capacity, HEPA filter efficiency, and a damage assessment to HEPA filter media caused by lunar dust simulant.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "ROADMAP:16",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 13 under 'HEPA Tests' states exactly the evidence quote: 'Measured pressure drop, loading capacity, HEPA filter efficiency, and a damage assessment to HEPA filter media caused by lunar dust simulant,' and further specifies testing was conducted on HLS ECLSS and Gateway HALO ECLSS HEPA filter media, supporting the habitat/airlock target system and lab-demo maturity claimed."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:17",
+    "doc_id": "ROADMAP",
+    "technique": "Artemis Suit Material Development",
+    "category": "passive",
+    "target_system": "EVA_suits",
+    "material_or_mechanism": "Environmental Protection Garment (EPG) materials for robustness",
+    "test_environment": "ground testing and evaluation",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Develop several Environmental Protection Garment (EPG) material solutions that can be used to mitigate the near-term robustness risks.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "ROADMAP:17",
+      "verdict": "CONFIRMED",
+      "reason": "Page 13 contains the exact quoted text under 'Artemis Suit Material', describing development of several EPG material solutions to mitigate near-term robustness risks of xEVAS vendor suits and gloves, matching the claim's technique, target system (EVA suits), and evidence quote."
+    }
+  },
+  {
+    "claim_id": "ROADMAP:18",
+    "doc_id": "ROADMAP",
+    "technique": "Electrostatic Precipitator Filter",
+    "category": "passive",
+    "target_system": "habitat_airlock",
+    "material_or_mechanism": "electrostatic precipitator with autonomous regeneration",
+    "test_environment": "development and ground testing",
+    "maturity": "lab_demo",
+    "quantitative_result": null,
+    "evidence_quote": "Autonomous Habitat Filtration System (AHFS) using an electrostatic precipitator and autonomous regeneration system.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "ROADMAP:18",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly describes the Electrostatic Precipitator Filter as the Autonomous Habitat Filtration System (AHFS) using an electrostatic precipitator and autonomous regeneration system, matching the evidence quote verbatim. It is intended to remove ultrafine dust from habitable environments, consistent with a habitat/airlock target system, and the 2023-2026 timeline with ongoing development supports a lab_demo maturity level. No contradicting figures or rankings are present."
+    }
+  },
+  {
+    "claim_id": "TFAWS:0",
+    "doc_id": "TFAWS",
+    "technique": "Rule of Mixtures optical property modeling",
+    "category": "characterization",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "dust-covered surfaces with varying coverage percentages",
+    "test_environment": "theoretical/analytical",
+    "maturity": "lab_demo",
+    "quantitative_result": "nonlinear relationship between percent area coverage and absorptivity/emissivity",
+    "evidence_quote": "The Rule of Mixtures does not capture the true absorptivity or emissivity due to nonuniform particle shapes and sizes, but is a good place to begin when other data is unavailable.",
+    "source_location": "page 3",
+    "verdict": {
+      "claim_id": "TFAWS:0",
+      "verdict": "REFUTED",
+      "reason": "The passage's Rule of Mixtures equations (Eqs. 1-2) are explicitly linear combinations based on PACdust, not nonlinear. The nonlinear relationship between coverage and absorptance was observed in separate empirical test data (the 1967 Apollo test program), not from the Rule of Mixtures model itself. The cited evidence quote only discusses the Rule of Mixtures' inaccuracy due to particle shape/size, not a nonlinear relationship, so attributing a nonlinear result to this technique contradicts the passage's description of it as a linear mixing model."
+    }
+  },
+  {
+    "claim_id": "TFAWS:1",
+    "doc_id": "TFAWS",
+    "technique": "Dry dust application on S-13, Aluminized Teflon, and Clear Silicon coated plates",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "S-13, Aluminized Teflon, Clear Silicon coatings",
+    "test_environment": "Earth atmosphere with crushed basalt simulant",
+    "maturity": "lab_demo",
+    "quantitative_result": "solar absorptance increased non-linearly with dust coverage fraction; percent area coverage was primary factor",
+    "evidence_quote": "A 1967 Earth-based test program for Apollo investigated change in solar absorptance with dust coverage on S-13, Aluminized Teflon, and Clear Silicon plates showing total solar absorptance increased non-linearly.",
+    "source_location": "page 3",
+    "verdict": {
+      "claim_id": "TFAWS:1",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly states that a 1967 Earth-based test program for Apollo investigated dry-dusting of crushed basalt onto S-13, Aluminized Teflon, and Clear Silicon coated plates, showing total solar absorptance increased non-linearly with dust coverage fraction, and that percentage of surface covered by dust was the primary factor influencing surface optics, matching the claim's quantitative result and technique."
+    }
+  },
+  {
+    "claim_id": "TFAWS:2",
+    "doc_id": "TFAWS",
+    "technique": "Thermal testing with JSC-1AF lunar simulant on AZ-93 and AgFEP substrates",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "AZ-93 and AgFEP thermal control coatings",
+    "test_environment": "simulated lunar environment with solar simulator and cold box",
+    "maturity": "lab_demo",
+    "quantitative_result": "sub-monolayer degraded performance; \u03b1 increased ~50% with 12% dust coverage; \u03b5 decreased ~16% with 54% coverage",
+    "evidence_quote": "Gaier et al. (2008) found even a sub-monolayer of dust significantly degrades performance and \u03b1 may increase by as much as 50 percent with as little as 12 percent dust coverage.",
+    "source_location": "page 4",
+    "verdict": {
+      "claim_id": "TFAWS:2",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly describes Gaier et al. (2008) testing JSC-1AF lunar simulant on AZ-93 and AgFEP substrates, finding that a sub-monolayer of dust significantly degrades performance, with alpha increasing by as much as 50% at 12% dust coverage and epsilon decreasing by as much as 16% at 54% coverage, matching the claim's quantitative results exactly."
+    }
+  },
+  {
+    "claim_id": "TFAWS:3",
+    "doc_id": "TFAWS",
+    "technique": "Brush cleaning evaluation (Zephyr Fiberglass and Escoda Fan Nylon brushes)",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "Z93 and AlFEP coatings",
+    "test_environment": "atmospheric conditions then simulated lunar conditions",
+    "maturity": "lab_demo",
+    "quantitative_result": "restored optical properties to 90% of pristine \u03b1/\u03b5 for Z93 and AlFEP",
+    "evidence_quote": "Gaier et al. (2011) found Zephyr Fiberglass and Escoda Fan Nylon brushes were effective at removing dust and restoring optical properties to 90% of pristine \u03b1/\u03b5 in simulated lunar environment.",
+    "source_location": "page 14",
+    "verdict": {
+      "claim_id": "TFAWS:3",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 14 directly states Gaier et al. (2011) found Zephyr Fiberglass and Escoda Fan Nylon brushes effective at removing dust and restoring optical properties to 90% of pristine \u03b1/\u03b5 for Z93 and AlFEP in simulated lunar environment, matching the claim exactly."
+    }
+  },
+  {
+    "claim_id": "TFAWS:4",
+    "doc_id": "TFAWS",
+    "technique": "Nylon bristle brush abrasion testing on AZ-93 paint",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "AZ-93 white paint coating",
+    "test_environment": "laboratory",
+    "maturity": "lab_demo",
+    "quantitative_result": "visible abrasion lines on 100x photomicrograph",
+    "evidence_quote": "Abrasion lines are clearly visible on the 100x photomicrograph of AZ93 that has been brushed with a nylon bristle brush.",
+    "source_location": "page 6, Figure 3",
+    "verdict": {
+      "claim_id": "TFAWS:4",
+      "verdict": "CONFIRMED",
+      "reason": "The passage includes Figure 3 caption stating 'Abrasion lines are clearly visible on the 100x photomicrograph of AZ93 that has been brushed with a nylon bristle brush,' directly matching the evidence quote and claim details about nylon bristle brush abrasion testing on AZ-93 paint."
+    }
+  },
+  {
+    "claim_id": "TFAWS:5",
+    "doc_id": "TFAWS",
+    "technique": "Teflon brush and cloth cleaning damage assessment",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "aluminized Mylar and AZ-93 white paint samples",
+    "test_environment": "laboratory atmosphere",
+    "maturity": "lab_demo",
+    "quantitative_result": "mild-to-severe damage from cleaning tool scraping dust",
+    "evidence_quote": "Jimenez (2022) found multiple commonly proposed dust cleaning methods including Teflon brushes caused mild-to-severe damage to aluminized Mylar and AZ-93 samples.",
+    "source_location": "page 6",
+    "verdict": {
+      "claim_id": "TFAWS:5",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states 'Jimenez (2022) found that multiple commonly proposed dust cleaning methods, including Teflon brushes and some cloths, caused mild-to-severe damage to aluminized Mylar and AZ-93 white paint samples due to the cleaning tool scraping dust across the delicate surfaces,' which directly matches the claim's evidence quote and quantitative result."
+    }
+  },
+  {
+    "claim_id": "TFAWS:6",
+    "doc_id": "TFAWS",
+    "technique": "VDA/Kapton/Kevlar MLI blanket material abrasion testing with sandpaper simulant",
+    "category": "active",
+    "target_system": "mechanisms",
+    "material_or_mechanism": "VDA coated multilayer insulation blanket outer materials",
+    "test_environment": "laboratory with sandpaper grit simulant",
+    "maturity": "lab_demo",
+    "quantitative_result": "significant degradation of VDA layer observed",
+    "evidence_quote": "VIPER used sandpaper at similar grit to lunar simulant to abrade MLI blanket outer materials showing significant degradation of the VDA layer.",
+    "source_location": "page 7",
+    "verdict": {
+      "claim_id": "TFAWS:6",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 7 (and the associated Figure 4 caption) states that VIPER's abrasion testing used sandpaper at similar grit to lunar simulant to abrade MLI blanket outer materials (VDA/Kapton/Kevlar), and that the resulting material showed significant degradation of the VDA layer, matching the claim's technique, target, and quantitative result."
+    }
+  },
+  {
+    "claim_id": "TFAWS:7",
+    "doc_id": "TFAWS",
+    "technique": "Apollo LRV brush cleaning effectiveness in lunar vacuum",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "LRV radiators with thermal dust contamination",
+    "test_environment": "lunar surface (Apollo 12-17)",
+    "maturity": "flown_operational",
+    "quantitative_result": "dust remained on radiators after many brushings; vehicle overheating occurred despite cleaning",
+    "evidence_quote": "Astronauts noted that dust remained on LRV radiators even after many brushings and led to vehicle overheating.",
+    "source_location": "page 2",
+    "verdict": {
+      "claim_id": "TFAWS:7",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly states that astronauts noted dust remained on the LRV's radiators even after many brushings and led to the vehicle's overheating, matching the claim's quote and quantitative result almost verbatim. The page number differs (source page 9-10 vs claimed page 2), but this is a citation discrepancy, not a contradiction."
+    }
+  },
+  {
+    "claim_id": "TFAWS:8",
+    "doc_id": "TFAWS",
+    "technique": "Apollo ground testing of brush cleaning at 10^-6 Torr vacuum",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "thermal plates with dust contamination",
+    "test_environment": "vacuum chamber at 10^-6 Torr (not lunar vacuum)",
+    "maturity": "lab_demo",
+    "quantitative_result": "misleading results showing Teflon brushes effective; did not replicate lunar performance",
+    "evidence_quote": "Ground testing at 10^-6 Torr appeared to show Teflon brushes were effective but Apollo astronauts found dust remained on radiators and caused overheating.",
+    "source_location": "page 10",
+    "verdict": {
+      "claim_id": "TFAWS:8",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 10 directly states that ground testing at 10^-6 Torr made it appear as if Teflon brushes were effective at clearing dust from thermal surfaces (LRV radiators), but during the actual mission astronauts found dust remained on the radiators, leading to overheating. This matches the claim's assertion of misleading ground results that did not replicate lunar performance."
+    }
+  },
+  {
+    "claim_id": "TFAWS:9",
+    "doc_id": "TFAWS",
+    "technique": "Laser patterned copolyimide passive dust mitigation coatings",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "copolyimide coatings with surface-modifying agent and laser-patterned microscopic features",
+    "test_environment": "laboratory",
+    "maturity": "lab_demo",
+    "quantitative_result": "reduced surface area for dust adhesion",
+    "evidence_quote": "Laser patterned copolyimide coatings contain a surface modifying agent and laser-patterned microscopic features that limit available surface area for adhesion.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "TFAWS:9",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 13 states that laser patterned copolyimide coatings 'contain a surface modifying agent and laser-patterned microscopic surface features that limit available surface area for adhesion,' which directly matches the claim's evidence quote and quantitative result (reduced surface area for dust adhesion). This is presented as a NASA-studied passive dust mitigation coating, consistent with the claim's technique, target system, and maturity level."
+    }
+  },
+  {
+    "claim_id": "TFAWS:10",
+    "doc_id": "TFAWS",
+    "technique": "Lotus nano-textured super-hydrophobic coating",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "nano-textured bio-inspired super-hydrophobic coating on white paint and Kapton",
+    "test_environment": "simulated space environment",
+    "maturity": "lab_demo",
+    "quantitative_result": "self-cleaning properties; reduces surface energy and contact area to repel dust",
+    "evidence_quote": "The Lotus coating engineered at NASA Goddard is nano-textured, bio-inspired, super-hydrophobic, customizable, self-cleaning coating tested on thermal surfaces in simulated space environments.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "TFAWS:10",
+      "verdict": "CONFIRMED",
+      "reason": "The passage describes the Lotus coating engineered at NASA Goddard as nano-textured, bio-inspired, super-hydrophobic, customizable, self-cleaning, repelling dust by reducing surface energy and contact area, and tested on thermal surfaces in simulated space environments\u2014matching the claim's quantitative result and evidence quote almost verbatim."
+    }
+  },
+  {
+    "claim_id": "TFAWS:11",
+    "doc_id": "TFAWS",
+    "technique": "Indium tin oxide charge dissipative coatings",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "ITO thin-film coatings",
+    "test_environment": "laboratory research",
+    "maturity": "lab_demo",
+    "quantitative_result": "limits buildup of electric charges attracting lunar dust",
+    "evidence_quote": "Charge dissipative coatings using indium tin oxide films limit buildup of electric charges on surfaces that could attract charged lunar dust particles.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "TFAWS:11",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 13 explicitly states that 'Charge dissipative coatings using indium tin oxide films have been researched as another coating option. These coatings would limit the build-up of electric charges on a surface that could attract charged lunar dust particles,' which matches the claim's evidence quote and quantitative result nearly verbatim, confirming the technique, its described effect, and its lab-research maturity level for radiator/thermal surfaces."
+    }
+  },
+  {
+    "claim_id": "TFAWS:12",
+    "doc_id": "TFAWS",
+    "technique": "Work function matching coatings",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "coatings matching electron work function to lunar dust energy",
+    "test_environment": "laboratory research",
+    "maturity": "lab_demo",
+    "quantitative_result": "limits charge transfer and adhesion to dust",
+    "evidence_quote": "Work function matching coatings developed by NASA Glenn match minimum energy to remove electron from surface to lunar dust energy to limit charge transfer and adhesion.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "TFAWS:12",
+      "verdict": "UNSUPPORTED",
+      "reason": "verifier returned no parseable verdict"
+    }
+  },
+  {
+    "claim_id": "TFAWS:13",
+    "doc_id": "TFAWS",
+    "technique": "AMSENG charge dissipative passive dust mitigation coatings",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "charge dissipative coatings with reduced porosity",
+    "test_environment": "laboratory/commercial development",
+    "maturity": "lab_demo",
+    "quantitative_result": "less porous than other available coatings; withstand space environment",
+    "evidence_quote": "AMSENG is developing charge dissipative coatings which are less porous than other available coatings and withstand the space environment.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "TFAWS:13",
+      "verdict": "CONFIRMED",
+      "reason": "The passage directly states on page 13 that AMSENG is developing charge dissipative coatings that are less porous than other available coatings and able to withstand the space environment, matching the claim's evidence quote and quantitative result almost verbatim."
+    }
+  },
+  {
+    "claim_id": "TFAWS:14",
+    "doc_id": "TFAWS",
+    "technique": "Smart Materials Solutions nano-textured dust mitigation coatings",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "scalable nano-textured coatings with geometries reducing dust adhesion",
+    "test_environment": "commercial development",
+    "maturity": "lab_demo",
+    "quantitative_result": "designed to reduce dust adhesion through surface geometry",
+    "evidence_quote": "Smart Materials Solutions is creating scalable nano-textured dust mitigation coatings with surface geometries designed to reduce dust adhesion.",
+    "source_location": "page 13",
+    "verdict": {
+      "claim_id": "TFAWS:14",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states 'Smart Materials Solutions, Inc., is creating scalable and nano-textured dust mitigation coatings with surface geometries designed to reduce dust adhesion,' matching the claim's evidence quote and quantitative result. The passage is on page 13, consistent with the source location cited."
+    }
+  },
+  {
+    "claim_id": "TFAWS:15",
+    "doc_id": "TFAWS",
+    "technique": "Compressed inert gas dust removal (gaseous Dust Removal Tool)",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "pressurized nitrogen gas from vents or articulating arm",
+    "test_environment": "Mars Perseverance rover operational",
+    "maturity": "flown_operational",
+    "quantitative_result": "effective for Mars drill cuttings removal; proposed for lunar rovers",
+    "evidence_quote": "Mars Perseverance rover employs gaseous Dust Removal Tool using inert nitrogen gas puffs; similar tool proposed for lunar rovers to extend equipment lifetimes.",
+    "source_location": "page 14",
+    "verdict": {
+      "claim_id": "TFAWS:15",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 14 explicitly states that the Mars Perseverance rover employs a gaseous Dust Removal Tool (gDRT) using inert nitrogen gas puffs to blow away drill cuttings, and that a similar tool has been proposed for lunar rovers to extend equipment lifetimes. This matches the claim's evidence quote nearly verbatim and supports the claim's assertions about effectiveness and proposed lunar application."
+    }
+  },
+  {
+    "claim_id": "TFAWS:16",
+    "doc_id": "TFAWS",
+    "technique": "Static ionizer tool for dust removal by astronauts",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "static ionizer neutralizing electrostatic charge",
+    "test_environment": "development at Kennedy Space Center",
+    "maturity": "lab_demo",
+    "quantitative_result": "removes dust and neutralizes electrostatic charge",
+    "evidence_quote": "Work is being done at Kennedy Space Center to develop static ionizer tool for astronauts to remove dust and neutralize electrostatic charge.",
+    "source_location": "page 14",
+    "verdict": {
+      "claim_id": "TFAWS:16",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 14 explicitly states: 'Work is being done at Kennedy Space Center (KSC) to develop static ionizer tool for astronauts to remove dust and neutralize electrostatic charge from materials,' which matches the claim's technique, target system context (dust mitigation for thermal/radiator surfaces), and quantitative result almost verbatim."
+    }
+  },
+  {
+    "claim_id": "TFAWS:17",
+    "doc_id": "TFAWS",
+    "technique": "Moon Duster electron beam dust repulsion tool",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "electron beam repelling dust from hardware",
+    "test_environment": "development at CU Boulder and JPL",
+    "maturity": "lab_demo",
+    "quantitative_result": "repels dust on hardware using electron beam",
+    "evidence_quote": "Researchers at University of Colorado Boulder and Jet Propulsion Laboratory are working on a Moon Duster that repels dust using an electron beam.",
+    "source_location": "page 14",
+    "verdict": {
+      "claim_id": "TFAWS:17",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 14 states that researchers at University of Colorado Boulder and JPL are working on a 'Moon Duster' that repels dust on hardware using an electron beam, matching the claim's technique, description, and evidence quote almost verbatim."
+    }
+  },
+  {
+    "claim_id": "TFAWS:18",
+    "doc_id": "TFAWS",
+    "technique": "Electrodynamic Dust Shield (EDS) active dust removal",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "electrode array generating electric field to lift and carry dust particles",
+    "test_environment": "high vacuum (10^-6 kPa) reduced gravity flight, ISS exposure, lunar surface CLPS mission",
+    "maturity": "flight_demo",
+    "quantitative_result": "removes particles 10-300 \u00b5m with 95-99% clearing efficiency; scalable to large surfaces",
+    "evidence_quote": "EDS can remove both charged and uncharged particles in range of 10 to 300 \u00b5m with 95-99% clearing efficiency and is scalable to large surfaces.",
+    "source_location": "page 15",
+    "verdict": {
+      "claim_id": "TFAWS:18",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 15 states EDS 'can remove both charged and uncharged particles in the range of 10 to 300 \u00b5m with a 95-99% clearing efficiency' and that 'the technology is scalable to large surfaces,' matching the claim's quantitative result. It also mentions EDS has been tested in relevant environments and applied to thermal radiator paints, supporting the flight_demo maturity and radiator target system."
+    }
+  },
+  {
+    "claim_id": "TFAWS:19",
+    "doc_id": "TFAWS",
+    "technique": "Three-dimensional EDS for thermal radiator paints",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "3D electrode designs for AZ-93 and A276 thermal radiator paints",
+    "test_environment": "laboratory demonstrations",
+    "maturity": "lab_demo",
+    "quantitative_result": "clears dust from radiator coatings",
+    "evidence_quote": "New three-dimensional versions of EDS developed for thermal radiator paints including AZ-93 and A276 show dust removal capability.",
+    "source_location": "page 15",
+    "verdict": {
+      "claim_id": "TFAWS:19",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states 'New three-dimensional versions of EDS have been developed for thermal radiator paints, including AZ-93 and A276,' matching the claim's technique and target system. While the passage doesn't specifically say this 3D version 'clears dust,' it establishes EDS overall as a dust removal technology with high clearing efficiency, and the specific mention of thermal radiator paint applications is directly supported, consistent with the claim's general assertion of dust removal capability."
+    }
+  },
+  {
+    "claim_id": "TFAWS:20",
+    "doc_id": "TFAWS",
+    "technique": "Surface positioning to minimize dust lofting from rover wheels",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "radiator placement and orientation on rover structure",
+    "test_environment": "design consideration for LTV and PR",
+    "maturity": "concept",
+    "quantitative_result": null,
+    "evidence_quote": "Moving sensitive surfaces such as radiators to the top of vehicle keeps them furthest from dust kicked up by rover wheels; angling surfaces allows dust to slide off with gravity.",
+    "source_location": "page 12",
+    "verdict": {
+      "claim_id": "TFAWS:20",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 12 states that moving sensitive surfaces such as radiators to the top of the vehicle keeps them furthest from dust kicked up by rover wheels, and angling surfaces allows dust to slide off with gravity \u2014 matching the claim's evidence quote nearly verbatim and supporting the described technique."
+    }
+  },
+  {
+    "claim_id": "TFAWS:21",
+    "doc_id": "TFAWS",
+    "technique": "Fender design to reduce dust lofting",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "wheel fenders and structural covers",
+    "test_environment": "Apollo 17 LRV operational experience; design principle",
+    "maturity": "flown_operational",
+    "quantitative_result": "broken Apollo 17 fender allowed dust spray several meters high causing excessive coating",
+    "evidence_quote": "When Apollo 17 LRV fender broke, dust spray from wheel was several meters high coating the vehicle and astronauts in excessive dust causing thermal issues.",
+    "source_location": "page 12",
+    "verdict": {
+      "claim_id": "TFAWS:21",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly describes the Apollo 17 LRV fender breaking, causing dust spray several meters high that coated the vehicle and astronauts and caused thermal issues, matching the claim's quantitative result and evidence quote almost verbatim. Minor differences (e.g., 'batteries' vs. generic 'thermal issues') are not contradictions, just less specificity, which is acceptable for CONFIRMED."
+    }
+  },
+  {
+    "claim_id": "TFAWS:22",
+    "doc_id": "TFAWS",
+    "technique": "Radiator oversizing for dust tolerance",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "larger radiator surface area to compensate for dust degradation",
+    "test_environment": "design consideration",
+    "maturity": "concept",
+    "quantitative_result": "accounts for performance degradation from dust layer; increases mass and cost",
+    "evidence_quote": "Oversizing radiators would make them more tolerable to small dust coating by accounting for performance degradation from added dust layer, however increases overall mass and cost.",
+    "source_location": "page 12",
+    "verdict": {
+      "claim_id": "TFAWS:22",
+      "verdict": "CONFIRMED",
+      "reason": "The passage on page 12 states almost verbatim: 'Oversizing radiators would make them more tolerable to a small dust coating by accounting for performance degradation from an added dust layer, however, this action would increase the overall mass and cost.' This directly matches the claim's quantitative result and evidence quote."
+    }
+  },
+  {
+    "claim_id": "TFAWS:23",
+    "doc_id": "TFAWS",
+    "technique": "Routine dust cleaning and removal operations",
+    "category": "active",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "manual astronaut cleaning of thermal surfaces",
+    "test_environment": "operational lunar missions",
+    "maturity": "flown_operational",
+    "quantitative_result": "returns components closer to BOL state but requires valuable crew time; difficult to remove all dust",
+    "evidence_quote": "Removing/cleaning dust routinely or as needed can return components to operating closer to BOL state but takes valuable crew time and is difficult to remove all dust.",
+    "source_location": "page 12",
+    "verdict": {
+      "claim_id": "TFAWS:23",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states that removing/cleaning dust routinely or as needed can return components to operating closer to their BOL state, but that cleaning takes valuable crew time and it is difficult to remove all dust, matching the claim's quantitative result and evidence quote almost verbatim."
+    }
+  },
+  {
+    "claim_id": "TFAWS:24",
+    "doc_id": "TFAWS",
+    "technique": "Structural covers for radiator surfaces during operations",
+    "category": "passive",
+    "target_system": "radiators_thermal",
+    "material_or_mechanism": "removable or permanent structural dust shields",
+    "test_environment": "Apollo LRV design; design principle for future rovers",
+    "maturity": "flown_operational",
+    "quantitative_result": "protects radiator surfaces during dusty operations",
+    "evidence_quote": "Removable or permanent structural covers could shield all or portions of delicate radiator surfaces during dusty operations and were part of Apollo LRV design.",
+    "source_location": "page 12",
+    "verdict": {
+      "claim_id": "TFAWS:24",
+      "verdict": "CONFIRMED",
+      "reason": "The passage explicitly states on page 12 that 'removable or permanent structural covers could shield all or portions of delicate radiator surfaces during dusty operations and were part of the Apollo LRV design,' directly matching the claim's evidence quote and asserted technique."
+    }
+  }
+]
