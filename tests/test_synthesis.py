@@ -81,7 +81,7 @@ def test_render_html_smoke_contains_sections():
         "verification layer that catches it",   # hero (leads with the hard problem)
         "method demonstration",         # honest demo framing
         "corpus-agnostic",              # Blue-Origin-relevant value line
-        "survived verification",        # reliability headline
+        "verified faithful to source",  # reliability headline tile
         "Coverage of NASA's stated gaps",
         "ntrs.nasa.gov",                # citation link
         "electrodynamic dust shield",   # a claim
