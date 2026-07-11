@@ -78,7 +78,7 @@ def test_render_html_smoke_contains_sections():
     html = rpt.render_html(entries, corpus, matrix, gaps, stats)
     assert html.startswith("<!doctype html>")
     for token in (
-        "fact-check itself",            # thesis hero (statement, not question)
+        "verification layer that catches it",   # hero (leads with the hard problem)
         "method demonstration",         # honest demo framing
         "corpus-agnostic",              # Blue-Origin-relevant value line
         "survived verification",        # reliability headline

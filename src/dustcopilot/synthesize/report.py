@@ -244,7 +244,7 @@ footer{{margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);color:
 .cx .reject .k{{color:var(--absent)}}
 </style></head><body><div class="wrap">
 
-<h1>I made an LLM fact-check itself — then measured what a naive read gets wrong.</h1>
+<h1>Confident, cited — and wrong. The verification layer that catches it.</h1>
 <p class="lede">A verified, cited knowledge base built over <strong>five public NASA dust-mitigation
 documents</strong>, to answer one question: <em>how much of what an LLM tells you about this literature
 can you actually trust?</em> Point a model at these documents with a straightforward prompt and, in
@@ -332,7 +332,7 @@ def render_markdown(stats, gaps) -> str:
     total = stats.get("total_claims", 0)
     reject = stats.get("refuted", 0) + stats.get("unsupported", 0)
     lines = [
-        "# Lunar Dust Mitigation — I made an LLM fact-check itself",
+        "# Confident, cited — and wrong: a verification layer for LLM-read literature",
         "",
         "A verified, cited knowledge base built over **five public NASA dust-mitigation documents**,",
         "to answer one question: *how much of what an LLM tells you about this literature can you trust?*",
